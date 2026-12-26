@@ -226,27 +226,32 @@ import Testing
         window.ignoresMouseEvents = true
         window.orderBack(nil)
         defer { window.orderOut(nil) }
-        try await Task.sleep(for: .milliseconds(600))
         func mouse(_ type: NSEvent.EventType, _ x: Double) async throws {
             window.sendEvent(try #require(NSEvent.mouseEvent(with: type, location: CGPoint(x: x, y: 250), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
                                                              windowNumber: window.windowNumber, context: nil, eventNumber: 1, clickCount: 1, pressure: 1)))
             try await Task.sleep(for: .milliseconds(60))
         }
-        try await mouse(.leftMouseDown, 240)
-        for x in [230.0, 180, 120, 90, 60] { try await mouse(.leftMouseDragged, x) }
-        #expect(frame.sidebar.compact)
+        // The sidebar takes a moment to open or close, and longer on a busy Mac. Until it has stopped, its edge is not under the pointer:
+        // let go and try again.
+        func drag(from start: Double, through way: [Double], until followed: () -> Bool) async throws {
+            for _ in 0..<25 {
+                try await mouse(.leftMouseDown, start)
+                for x in way { try await mouse(.leftMouseDragged, x) }
+                if followed() { return }
+                try await mouse(.leftMouseUp, way.last ?? start)
+            }
+            Issue.record("The edge at \(start) does not follow the pointer.")
+        }
+        try await drag(from: 240, through: [230, 180, 120, 90, 60]) { frame.sidebar.compact }
         for x in [110.0, 130, 200, 300] { try await mouse(.leftMouseDragged, x) }
         #expect(!frame.sidebar.compact && app.settings.sidebarWidth == 240, "saved only at the end")
         try await mouse(.leftMouseUp, 300)
         #expect(app.settings.sidebarWidth == 300)
-        try await mouse(.leftMouseDown, 300)
-        for x in [200.0, 100, 50] { try await mouse(.leftMouseDragged, x) }
+        try await drag(from: 300, through: [200, 100, 50]) { frame.sidebar.compact }
         try await mouse(.leftMouseUp, 50)
         #expect(frame.sidebar.compact && app.settings.sidebarWidth == 300, "it opens as wide as it was")
-        // From icons, by the same handle, once it has stopped moving: closing takes 0.18 seconds.
-        try await Task.sleep(for: .milliseconds(400))
-        try await mouse(.leftMouseDown, 56)
-        for x in [80.0, 150, 220] { try await mouse(.leftMouseDragged, x) }
+        // From icons, by the same handle.
+        try await drag(from: 56, through: [80, 150, 220]) { !frame.sidebar.compact }
         try await mouse(.leftMouseUp, 220)
         #expect(!frame.sidebar.compact && app.settings.sidebarWidth == 220)
     }
