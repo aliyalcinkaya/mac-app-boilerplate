@@ -1,0 +1,29 @@
+#!/bin/bash
+# Run once after cloning. Fetches DuckDB's official library (pinned version and checksum) and wraps it for SwiftPM.
+# duckdb-swift is not used: SwiftPM would clone several gigabytes of history and compile DuckDB from source.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+VERSION=2.0.1
+SHA256=d71e4800350f1135bc3f80a2e5cbcc01e199ca03759edf5a376db308b514b341
+OUT=Vendor/CDuckDB.xcframework
+if [[ -f Vendor/.duckdb-version && "$(cat Vendor/.duckdb-version)" == "$VERSION" && -d $OUT ]]; then
+  echo "DuckDB $VERSION is ready."; exit 0
+fi
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+echo "Downloading DuckDB ${VERSION}..."
+curl -fL --retry 3 --progress-bar -o "$TMP/duckdb.tar.gz" \
+  "https://github.com/duckdb/duckdb/releases/download/v$VERSION/duckdb-shared-libs-osx-arm64.tar.gz"
+echo "$SHA256  $TMP/duckdb.tar.gz" | shasum -a 256 -c - >/dev/null || { echo "error: the DuckDB download does not match its checksum." >&2; exit 1; }
+mkdir "$TMP/x" "$TMP/include"
+tar -xzf "$TMP/duckdb.tar.gz" -C "$TMP/x"
+LIB="$(find "$TMP/x" -name libduckdb.dylib -type f | head -1)"; HEADER="$(find "$TMP/x" -name duckdb.h | head -1)"
+[[ -n "$LIB" && -n "$HEADER" ]] || { echo "error: libduckdb.dylib or duckdb.h is missing from the download." >&2; exit 1; }
+mkdir -p "$TMP/include/CDuckDB"; cp "$HEADER" "$TMP/include/CDuckDB/duckdb.h"
+printf 'module CDuckDB {\n  header "duckdb.h"\n  link "duckdb"\n  export *\n}\n' > "$TMP/include/CDuckDB/module.modulemap"
+quiet() { "$@" 2>"$TMP/log" || { cat "$TMP/log" >&2; echo "error: $1 did not work. If you have not opened Xcode yet, do that once and accept its licence." >&2; exit 1; }; }
+quiet install_name_tool -id @rpath/libduckdb.dylib "$LIB"
+quiet codesign --force --sign - "$LIB"
+rm -rf "$OUT"; mkdir -p Vendor
+xcodebuild -create-xcframework -library "$LIB" -headers "$TMP/include" -output "$OUT" >/dev/null
+echo "$VERSION" > Vendor/.duckdb-version
+echo "DuckDB $VERSION is ready."

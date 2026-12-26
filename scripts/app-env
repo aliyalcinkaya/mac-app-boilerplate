@@ -1,0 +1,17 @@
+#!/bin/bash
+# Reads the settings of one app; other scripts source this file. Without SHELL_APP that is App.env alone. With SHELL_APP=Jotter it is App.env
+# with Apps/Definitions/Jotter.env on top. What ties an app to its maker's servers, keys and customers never comes from App.env then.
+# shellcheck disable=SC2034
+source App.env
+ICON="${ICON:-Resources/AppIcon.icon}"; PAGES="${PAGES:-}"; APP_INTENTS="${APP_INTENTS:-yes}"; PROFILES=Resources; TAG=v
+if [[ -n "${SHELL_APP:-}" ]]; then
+  [[ -f "Apps/Definitions/$SHELL_APP.env" ]] || { echo "error: there is no Apps/Definitions/$SHELL_APP.env" >&2; exit 2; }
+  APP_NAME=""; BUNDLE_ID=""; URL_SCHEME=""; HELP_URL=""; FEEDBACK_URL=""; TELEMETRY_URL=""; UPDATE_FEED_URL=""; UPDATE_PUBLIC_KEY=""
+  LICENCE_PUBLIC_KEY=""; OAUTH_CLIENTS=""; PUBLISH_FOLDER=""; PUBLISH_COMMAND=""
+  # shellcheck disable=SC1090
+  source "Apps/Definitions/$SHELL_APP.env"
+  for setting in APP_NAME BUNDLE_ID URL_SCHEME; do
+    [[ -n "${!setting}" ]] || { echo "error: Apps/Definitions/$SHELL_APP.env has no $setting" >&2; exit 2; }
+  done
+  PROFILES="Resources/$SHELL_APP"; TAG="$URL_SCHEME-v"
+fi

@@ -1,0 +1,11 @@
+name: An idea
+description: Something the boilerplate should do, for more than one app
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes: { label: What you want to do and cannot }
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes: { label: How it could work }

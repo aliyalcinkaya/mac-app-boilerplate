@@ -1,0 +1,154 @@
+/* The colors of both editors. ShellWeb sets --shell-accent; followTheme() in shell.ts sets data-theme, data-contrast,
+   data-reduce-motion and --on-accent on <html>. The page itself has no background, so the window shows through. */
+:root {
+  color-scheme: light;
+  --accent: var(--shell-accent, #0a66d8);
+  --accent-text: color-mix(in srgb, var(--accent) 82%, black);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
+  --on-accent: #ffffff;
+
+  --text: #1d1d1f;
+  --text-2: #5f5f66;
+  --text-3: #85858c;
+  --line: #e2e2e6;
+  --line-strong: #c9c9cf;
+  --fill: rgb(0 0 0 / 0.045);
+  --fill-strong: rgb(0 0 0 / 0.09);
+  /* Opaque: menus, popovers and anything that covers text. */
+  --surface: #ffffff;
+  --surface-2: #f6f6f8;
+  --shadow: 0 8px 28px rgb(0 0 0 / 0.14), 0 1px 3px rgb(0 0 0 / 0.1);
+  --danger: #b3261e;
+  --warning: #8a5300;
+  --marked: #ffef9c;
+  --find: #ffe27a;
+  --find-current: #ff9f2e;
+
+  /* Code, in both editors. */
+  --code-keyword: #9b2393;
+  --code-string: #b3261e;
+  --code-number: #1c00cf;
+  --code-comment: #5d6c79;
+  --code-function: #326d74;
+  --code-type: #0b4f79;
+
+  /* The colors a person can pick: ink for text, tint for backgrounds. */
+  --ink-gray: #575b5d;
+  --tint-gray: #eeefed;
+  --ink-brown: #7a4d35;
+  --tint-brown: #f2e8e1;
+  --ink-orange: #9c4a12;
+  --tint-orange: #ffead6;
+  --ink-yellow: #755706;
+  --tint-yellow: #fff1c2;
+  --ink-green: #2c683f;
+  --tint-green: #dff0df;
+  --ink-blue: #225ca1;
+  --tint-blue: #dfeafa;
+  --ink-purple: #6d3e94;
+  --tint-purple: #ece3f6;
+  --ink-pink: #963f69;
+  --tint-pink: #f8e2e7;
+  --ink-red: #a33a32;
+  --tint-red: #fbe1df;
+
+  /* Charts, the colors of ShellCharts in the same order. */
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-5: #ee7fac;
+  --chart-6: #008a17;
+  --chart-7: #6a4ce2;
+  --chart-8: #ec4647;
+
+  --font: -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/* Paper is always light. */
+@media not print {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --accent-text: color-mix(in srgb, var(--accent) 65%, white);
+    --accent-soft: color-mix(in srgb, var(--accent) 26%, transparent);
+    --accent-line: color-mix(in srgb, var(--accent) 65%, transparent);
+
+    --text: #ececee;
+    --text-2: #a9a9b0;
+    --text-3: #85858d;
+    --line: #3a3a3e;
+    --line-strong: #55555b;
+    --fill: rgb(255 255 255 / 0.07);
+    --fill-strong: rgb(255 255 255 / 0.14);
+    --surface: #2a2a2d;
+    --surface-2: #333337;
+    --shadow: 0 10px 30px rgb(0 0 0 / 0.5), 0 0 0 0.5px rgb(255 255 255 / 0.12);
+    --danger: #ff8a80;
+    --warning: #f0b45c;
+    --marked: #665412;
+    --find: #6b5a16;
+    --find-current: #a85f0c;
+
+    --code-keyword: #fc7bb0;
+    --code-string: #ff9086;
+    --code-number: #d6c981;
+    --code-comment: #92a0ae;
+    --code-function: #78c2b3;
+    --code-type: #6bdfff;
+
+    --ink-gray: #c4c6c8;
+    --tint-gray: #424346;
+    --ink-brown: #dcb49d;
+    --tint-brown: #4a362c;
+    --ink-orange: #f7b581;
+    --tint-orange: #55351b;
+    --ink-yellow: #ecce74;
+    --tint-yellow: #4b3e14;
+    --ink-green: #96d6a8;
+    --tint-green: #234430;
+    --ink-blue: #a0c6f8;
+    --tint-blue: #233f63;
+    --ink-purple: #d0b1ec;
+    --tint-purple: #42305a;
+    --ink-pink: #f0a9c8;
+    --tint-pink: #522c3e;
+    --ink-red: #f8aaa3;
+    --tint-red: #562b28;
+
+    --chart-1: #338ced;
+    --chart-2: #e76624;
+    --chart-3: #00a888;
+    --chart-4: #d28e05;
+    --chart-5: #e24d8b;
+    --chart-6: #0aac23;
+    --chart-7: #9887ef;
+    --chart-8: #eb6263;
+  }
+}
+
+:root[data-contrast] {
+  --text: #000000;
+  --text-2: #3a3a3f;
+  --text-3: #55555b;
+  --line: #8e8e95;
+  --line-strong: #5f5f66;
+}
+@media not print {
+  :root[data-theme='dark'][data-contrast] {
+    --text: #ffffff;
+    --text-2: #dcdce0;
+    --text-3: #bdbdc4;
+    --line: #85858d;
+    --line-strong: #b0b0b8;
+  }
+}
+
+:root[data-reduce-motion] *,
+:root[data-reduce-motion] *::before,
+:root[data-reduce-motion] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}

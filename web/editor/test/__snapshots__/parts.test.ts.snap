@@ -1,0 +1,10 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`HTML blocks 1`] = `
+"<h2>A <strong>b</strong></h2>
+<ul class="checks"><li><input type="checkbox" disabled checked> c<ul><li>d</li></ul></li></ul>
+<details open><summary>T</summary>
+<p>x</p>
+</details>
+<hr>"
+`;

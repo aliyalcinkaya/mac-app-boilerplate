@@ -1,0 +1,41 @@
+#!/bin/bash
+# Takes the pictures of the README again, in light and dark, from a preview build with its sample records.
+#   scripts/build-app preview && scripts/screenshots [folder]     default: docs/images
+# It uses a data folder of its own and never touches the app's real data.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source App.env
+OUT="${1:-docs/images}"; BUNDLE="$PWD/build/$APP_NAME Preview.app"; APP="$BUNDLE/Contents/MacOS/$APP_NAME Preview"
+[[ -x "$APP" ]] || { echo "error: run scripts/build-app preview first." >&2; exit 1; }
+export SHELL_DATA_DIR; SHELL_DATA_DIR="$(mktemp -d)"
+trap 'pkill -f "$APP" 2>/dev/null || true; rm -rf "$SHELL_DATA_DIR"' EXIT
+mkdir -p "$OUT"
+
+start() {
+  # Through open, so that the app comes to the front and its window looks active.
+  open -n "$BUNDLE" --env "SHELL_DATA_DIR=$SHELL_DATA_DIR" --env SHELL_AGENT_CHANNEL=1
+  for _ in $(seq 60); do scripts/agent state >/dev/null 2>&1 && return; sleep 1; done
+  echo "error: the app did not start." >&2; exit 1
+}
+stop() { pkill -f "$APP" 2>/dev/null || true; while pgrep -f "$APP" >/dev/null; do sleep 1; done; }
+setting() { sqlite3 "$SHELL_DATA_DIR/app.sqlite" "INSERT INTO shell_setting VALUES ('$1', CAST('$2' AS BLOB)) ON CONFLICT DO UPDATE SET value = excluded.value"; }
+shot() { sleep 3; scripts/agent screenshot "$OUT/$1.png" >/dev/null; echo "$1"; }
+
+# Once, so that the data folder and the sample records are there.
+start; sleep 5; stop
+setting first-run.done true
+# The pictures show the pages, so the chat pane stays closed.
+setting chat.visible false
+setting sidebar.compact false
+# Or the first thing in every picture is the sheet with what is new.
+setting version.last-seen "\"$(plutil -extract CFBundleShortVersionString raw "$BUNDLE/Contents/Info.plist")\""
+for theme in light dark; do
+  setting theme "\"$theme\""
+  start
+  scripts/agent state | grep -E '"(sheet|theme|firstRunDone)"'
+  for page in home projects notes chat integrations; do scripts/agent open "$URL_SCHEME-preview://$page" >/dev/null; shot "$page-$theme"; done
+  scripts/agent open "$URL_SCHEME-preview://settings/general" >/dev/null; shot "settings-$theme"
+  scripts/agent open "$URL_SCHEME-preview://settings/shortcuts" >/dev/null; shot "shortcuts-$theme"
+  scripts/agent open "$URL_SCHEME-preview://home" >/dev/null; scripts/agent run palette >/dev/null; shot "palette-$theme"
+  stop
+done

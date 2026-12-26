@@ -1,0 +1,31 @@
+#!/bin/bash
+# Checks App.env and every definition in Apps/Definitions together. Two apps with one name, bundle id or link scheme would share their data
+# folder, Keychain items or updates. Each must also have its icon, and name only pages that exist.
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit
+FOUND=0; SEEN=""
+bad() { echo "error: $*" >&2; FOUND=1; }
+PRODUCT="$(source App.env; echo "$APP_PRODUCT")"
+PAGES_THERE=" $(sed -nE 's/.*ShellPage\("([^"]+)".*/\1/p' "Apps/$PRODUCT/Configuration.swift" | tr '\n' ' ')"
+DEFINITIONS=(""); for file in Apps/Definitions/*.env; do [[ -f "$file" ]] && DEFINITIONS+=("$(basename "$file" .env)"); done
+for app in "${DEFINITIONS[@]}"; do
+  where="${app:+Apps/Definitions/$app.env}"; where="${where:-App.env}"
+  # One line each, read in a shell of its own, so nothing of one app stays for the next.
+  read_app() { SHELL_APP="$app" bash -c 'set -eu; source scripts/app-env; printf "%s\n" "$APP_NAME" "$BUNDLE_ID" "$URL_SCHEME" "$UPDATE_FEED_URL" "$ICON" "$PAGES"'; }
+  values="$(read_app)" || { FOUND=1; continue; }
+  { IFS= read -r name; IFS= read -r id; IFS= read -r scheme; IFS= read -r feed; IFS= read -r icon; IFS= read -r pages; } <<<"$values"$'\n'
+  # The file names, the update feed and the signature carry the name.
+  LC_ALL=C grep -qE "^[A-Za-z0-9][A-Za-z0-9 .'-]*$" <<<"$name" || bad "$where: APP_NAME can only have plain letters, digits, spaces, dots, hyphens and apostrophes"
+  [[ "$id" =~ ^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$ ]] || bad "$where: $id is not a bundle id"
+  [[ "$scheme" =~ ^[a-z][a-z0-9-]*$ ]] || bad "$where: $scheme does not work as a link scheme here. Use small letters, digits and hyphens. AI tools use it as the app's name."
+  [[ -f "$icon/icon.json" ]] || bad "$where: there is no icon at $icon"
+  for page in $pages; do [[ "$PAGES_THERE" == *" $page "* ]] || bad "$where: there is no page \"$page\" in Apps/$PRODUCT/Configuration.swift"; done
+  # The names that scripts/build-app gives the preview copy count too.
+  for key in "name $name" "name $name Preview" "id $id" "id $id.preview" "scheme $scheme" "scheme $scheme-preview" ${feed:+"feed $feed"}; do
+    key="$(tr '[:upper:]' '[:lower:]' <<<"$key")"   # Files and bundle ids do not tell capitals apart.
+    [[ "$SEEN" != *"|$key|"* ]] || bad "$where: another app already has the $key"
+    SEEN+="|$key|"
+  done
+done
+[[ $FOUND == 0 ]] && echo "${#DEFINITIONS[@]} apps, nothing shared"
+exit $FOUND

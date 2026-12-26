@@ -1,0 +1,28 @@
+#!/bin/bash
+# Measures a sync: made-up payments from a pretend service on this Mac, through an example connector file, into DuckDB.
+#   scripts/benchmark [rows] [delay in ms for each answer]      100000 rows and no delay when left out
+# No account, key or internet is used. The code is compiled as in a release.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+ROWS="${1:-100000}"; DELAY="${2:-0}"
+OUT="$(mktemp -d)"; SERVER=""
+trap '[[ -n "$SERVER" ]] && { kill "$SERVER"; wait "$SERVER"; } 2>/dev/null || true; rm -rf "$OUT"' EXIT
+DUCK=Vendor/CDuckDB.xcframework/macos-arm64
+FLAGS=(-O -wmo -swift-version 6 -target arm64-apple-macos26.0 -enable-testing -I "$OUT" -I "$DUCK/Headers/CDuckDB")
+BIN="${BENCHMARK_BIN:-$OUT/benchmark}"
+if [[ ! -x "$BIN" ]]; then
+  build() {
+    local module="$1" files=() f
+    while IFS= read -r f; do files+=("$f"); done < <(find "Sources/$module" -name '*.swift')
+    echo 'import Foundation; extension Bundle { nonisolated static var module: Bundle { .main } }' >"$OUT/$module-Bundle.swift"
+    [[ -d "Sources/$module/Resources" ]] && files+=("$OUT/$module-Bundle.swift")
+    swiftc "${FLAGS[@]}" -parse-as-library -emit-module -emit-library -static -module-name "$module" -emit-module-path "$OUT/$module.swiftmodule" -o "$OUT/lib$module.a" "${files[@]}"
+  }
+  build ShellCore
+  build ShellData & DATA=$!; build ShellIntegrations; wait "$DATA"
+  swiftc "${FLAGS[@]}" -parse-as-library scripts/benchmark.swift -L "$OUT" -lShellIntegrations -lShellData -lShellCore -L "$DUCK" -lduckdb -Xlinker -rpath -Xlinker "$PWD/$DUCK" -o "$BIN"
+fi
+python3 scripts/benchmark-server.py "$ROWS" "$DELAY" >"$OUT/port" & SERVER=$!
+for _ in $(seq 100); do [[ -s "$OUT/port" ]] && break; sleep 0.1; done
+mkdir "$OUT/run"
+"$BIN" Tests/ShellIntegrationsTests/Runner/Examples/payments.json "$(cat "$OUT/port")" "$OUT/run" "$(date -u -v-301d +%Y-%m-%d)"

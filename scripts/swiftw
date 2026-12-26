@@ -1,0 +1,10 @@
+#!/bin/bash
+# Runs swift, through scripts/local/slot when that file exists (a machine-wide build queue).
+#   scripts/swiftw build --target ShellCore
+set -euo pipefail
+cd "$(dirname "$0")/.."
+cmd="$1"; shift
+[[ -d Vendor/CDuckDB.xcframework ]] || scripts/setup
+[[ "$cmd" == package ]] && exec swift package "$@"
+if [[ -x scripts/local/slot ]]; then exec scripts/local/slot swift "$cmd" --jobs 4 "$@"; fi
+exec swift "$cmd" "$@"

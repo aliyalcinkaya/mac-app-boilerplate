@@ -1,0 +1,29 @@
+#!/bin/bash
+# Collects every text people can read into Resources/Localizable.xcstrings, and keeps the translations that are there.
+#   scripts/strings           update the catalog; do this after changing text
+#   scripts/strings --check   change nothing, and fail when the catalog is out of date
+# The compiler finds the texts while it builds the app. Modules look texts up in the app, so one table holds them all.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source App.env
+CATALOG=Resources/Localizable.xcstrings; TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+case "${1:-}" in ""|--check) ;; *) echo "usage: scripts/strings [--check]" >&2; exit 2;; esac
+scripts/swiftw build --target "$APP_PRODUCT" >"$TMP/log" 2>&1 || { { grep 'error:' "$TMP/log" | sort -u >&2; } || true; echo "error: $APP_PRODUCT did not build, so its texts are unknown." >&2; exit 1; }
+BIN="$(swift build --show-bin-path)"; FILES=()
+while IFS= read -r file; do
+  # Packages have texts of their own, the gallery is only for developers, and the build folder still holds files that were deleted.
+  source="$(plutil -extract source raw "$file")"
+  case "$source" in "$PWD"/Apps/Gallery/*|"$PWD"/Sources/ShellTesting/*) ;; "$PWD"/Sources/*|"$PWD"/Apps/*) [[ -f "$source" ]] && FILES+=(--stringsdata "$file");; esac
+done < <(find "$BIN/../../Intermediates.noindex" -path "*/$(basename "$BIN")/*" -name '*.stringsdata')
+[[ ${#FILES[@]} -gt 0 ]] || { echo "error: the build left no texts in $BIN/../../Intermediates.noindex. An Xcode older than 27 lays out its build folder in another way." >&2; exit 1; }
+
+NEW="$TMP/Localizable.xcstrings"
+if [[ -f "$CATALOG" ]]; then cp "$CATALOG" "$NEW"; else echo '{"sourceLanguage":"en","strings":{},"version":"1.0"}' >"$NEW"; fi
+xcrun xcstringstool sync "$NEW" "${FILES[@]}"
+if [[ "${1:-}" == --check ]]; then
+  cmp -s "$NEW" "$CATALOG" && { echo "$CATALOG is up to date."; exit; }
+  diff <(xcrun xcstringstool print "$CATALOG" 2>/dev/null) <(xcrun xcstringstool print "$NEW") | grep '^[<>]' | head -20 >&2 || true
+  echo "error: $CATALOG is out of date. Run scripts/strings and commit the result." >&2; exit 1
+fi
+cmp -s "$NEW" "$CATALOG" || cp "$NEW" "$CATALOG"
+echo "$CATALOG has $(xcrun xcstringstool print "$CATALOG" | wc -l | tr -d ' ') texts."

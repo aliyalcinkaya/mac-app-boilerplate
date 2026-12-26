@@ -1,0 +1,22 @@
+Mac app boilerplate
+Copyright 2026 Yalcin Kaya
+
+This product includes software made by others. Their licence texts are in docs/licences.
+When you give an app to others, give them these texts too.
+
+In every app that links the module named:
+
+  GRDB.swift                MIT                     ShellStore      docs/licences/grdb.txt
+  DuckDB                    MIT                     ShellData       docs/licences/duckdb.txt
+    and the code inside it  MIT, BSD, Boost, zlib,  ShellData       docs/licences/duckdb-parts.txt
+                            Apache 2.0 and others
+  Sparkle                   MIT and others          ShellUpdates    docs/licences/sparkle.txt
+  MCP Swift SDK             Apache 2.0 and MIT      ShellMCP        docs/licences/mcp-swift-sdk.txt
+    Yams, with libyaml      MIT                     ShellMCP        docs/licences/yams.txt
+    swift-system            Apache 2.0, with the    ShellMCP        docs/licences/swift-system.txt
+                            runtime library exception
+    swift-log, swift-crypto Apache 2.0              ShellMCP        LICENSE and docs/licences/swift-notices.txt
+  Text editor page          MIT, ISC and 0BSD       ShellEditor     Sources/ShellEditor/Resources/editor/LICENSES.txt
+
+SwiftPM also downloads swift-nio, swift-asn1, swift-atomics and swift-collections (all Apache 2.0),
+because other parts of these packages use them. The app does not link them.

@@ -1,0 +1,23 @@
+#!/bin/bash
+# Makes and issues the licence keys that ShellLicence checks.
+#   scripts/licence keys                                          make the key pair, once per app
+#   scripts/licence issue "Buyer name" [--updates-until 2027-12-31] [--expires 2027-12-31]
+#   scripts/licence verify <licence key>                          read a key with the app's LICENCE_PUBLIC_KEY
+# With SHELL_APP=Jotter the keys are those of Apps/Definitions/Jotter.env.
+# The private key is a file only you can read, outside this repo. LICENCE_KEY_FILE names another place.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source scripts/app-env
+export SETTINGS_FILE="${SHELL_APP:+Apps/Definitions/$SHELL_APP.env}"; export SETTINGS_FILE="${SETTINGS_FILE:-App.env}"
+export LICENCE_KEY_FILE="${LICENCE_KEY_FILE:-$HOME/.config/$BUNDLE_ID/licence-private-key}" LICENCE_PUBLIC_KEY REPO="$PWD"
+TOOL=.build/licence/licence
+if [[ ! -x "$TOOL" || -n "$(find Sources/ShellCore Sources/ShellLicence scripts/licence scripts/licence.swift -newer "$TOOL" -print -quit)" ]]; then
+  mkdir -p .build/licence; cp scripts/licence.swift .build/licence/main.swift
+  FLAGS=(-swift-version 6 -target arm64-apple-macos26.0 -I .build/licence -L .build/licence)
+  for module in ShellCore ShellLicence; do
+    files=(); while IFS= read -r file; do files+=("$file"); done < <(find "Sources/$module" -name '*.swift')
+    swiftc "${FLAGS[@]}" -parse-as-library -emit-library -static -emit-module -emit-module-path ".build/licence/$module.swiftmodule" -module-name $module -o ".build/licence/lib$module.a" "${files[@]}"
+  done
+  swiftc "${FLAGS[@]}" -default-isolation MainActor -lShellLicence -lShellCore .build/licence/main.swift -o "$TOOL"
+fi
+exec "$TOOL" "$@"

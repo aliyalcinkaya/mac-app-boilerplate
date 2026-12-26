@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "payments",
+  "name": "Payments",
+  "summary": "An invented payment service, for the tests and scripts/benchmark.",
+  "category": "payment",
+  "status": "recorded",
+  "tier": 1,
+  "source": { "from": "written for this shell", "version": "1", "licence": "Apache-2.0" },
+  "hosts": ["api.example.com"],
+  "fields": [
+    { "key": "api_key", "label": "API key", "kind": "secret", "help": "Make one in your account settings." },
+    { "key": "start_date", "label": "Bring in from", "kind": "date", "default": "2024-01-01", "required": false },
+    { "key": "time_zone", "label": "Time zone", "kind": "time_zone", "help": "For the day of each payment.", "default": "UTC", "required": false }
+  ],
+  "auth": { "type": "bearer", "token": "{{ secrets.api_key }}" },
+  "http": { "base_url": "https://api.example.com/v1" },
+  "check": { "request": { "url": "/account" } },
+  "limits": { "api": { "rules": [{ "concurrent": 4 }] } },
+  "errors": {
+    "message_path": "error.message",
+    "rules": [
+      { "status": [401], "category": "auth", "message": "Payments does not accept this key. Make a new one and connect again." },
+      { "status": [429], "category": "rate_limit" }
+    ]
+  },
+  "streams": [
+    {
+      "name": "payments",
+      "title": "Payments",
+      "request": {
+        "url": "/payments",
+        "params": { "limit": "100", "from": "{{ window.start | unix_ms | int // 1000 }}", "to": "{{ window.end | unix_ms | int // 1000 }}" },
+        "budget": "api"
+      },
+      "records": { "path": "data" },
+      "paginator": { "type": "cursor", "token": "{{ page.last.id if response.has_more else '' }}", "params": { "after": "{{ page.token }}" } },
+      "incremental": {
+        "start": "{{ config.start_date }}",
+        "window": { "step_days": 1, "backfill_step_days": 30, "zone": "{{ config.time_zone or 'UTC' }}" },
+        "lookback_days": 30
+      },
+      "table": "payments",
+      "columns_and_record": true,
+      "columns": { "day": { "from": "created", "as": "unix_time", "date_in_zone": "{{ config.time_zone or 'UTC' }}" } },
+      "schema": {
+        "text": ["id", "currency", "customer", "description", "invoice", "receipt_url", "status"],
+        "int": ["amount", "amount_refunded"],
+        "time": ["created"],
+        "date": ["day"],
+        "bool": ["paid", "refunded", "disputed"],
+        "json": ["billing", "metadata", "method", "outcome"]
+      },
+      "keys": ["id"]
+    },
+    {
+      "name": "customers",
+      "title": "Customers",
+      "request": { "url": "/customers", "params": { "updated_since": "{{ cursor | date }}", "per_page": "100" }, "budget": "api" },
+      "records": { "path": "data" },
+      "paginator": { "type": "page", "param": "page", "start": 1 },
+      "incremental": { "start": "{{ config.start_date }}", "cursor_field": "updated_at" },
+      "table": "payments_customers",
+      "schema": { "text": ["id", "name", "country"], "time": ["updated_at"] },
+      "keys": ["id"],
+      "keep_unlisted": true
+    },
+    {
+      "name": "refunds",
+      "title": "Refunds",
+      "request": { "url": "/refunds", "budget": "api" },
+      "records": { "path": "data" },
+      "paginator": { "type": "cursor", "token": "{{ response.next }}", "params": { "cursor": "{{ page.token }}" } },
+      "table": "payments_refunds",
+      "schema": { "text": ["id", "payment"], "int": ["amount"] },
+      "keys": ["id"]
+    }
+  ]
+}

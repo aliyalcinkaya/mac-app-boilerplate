@@ -1,0 +1,22 @@
+name: Something does not work
+description: A fault in the boilerplate, its scripts or its guides
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Leave out keys, tokens, customer data and anything private. For a security problem, use the Security tab instead.
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "What you did, what you expected and what you saw. Add the exact message." }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version or commit }
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes: { label: macOS and Xcode versions, placeholder: "macOS 27.2, Xcode 27.3" }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes: { label: Log, description: "From .build/build-app.log or build/check, if a script failed. Read it first: it can name your folders.", render: text }

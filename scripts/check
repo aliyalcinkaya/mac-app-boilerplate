@@ -1,0 +1,78 @@
+#!/bin/bash
+# The one check before a pull request, here or on any CI machine. Runs every step, then says which failed and where the log is.
+#   scripts/check            private data, scripts, types, tests, the app, its signature and its texts
+#   scripts/check --full     the same, and a dry run of the release
+# scripts/local/private-words, when it exists, lists more patterns that must not be in the repo, one per line. Git ignores that folder.
+# With a file scripts/local/compare-pictures, the tests also compare the interface with its pictures (docs/testing.md).
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "error: scripts/check needs a Git clone. This folder is not one, such as after a ZIP download." >&2; exit 2; }
+source App.env
+case "${1:-}" in ""|--full) ;; *) echo "usage: scripts/check [--full]" >&2; exit 2;; esac
+[[ ! -e scripts/local/compare-pictures ]] || export SHELL_COMPARE_SNAPSHOTS=1
+LOGS=build/check; rm -rf "$LOGS"; mkdir -p "$LOGS"; FAILED=0
+step() { # name, command
+  local name="$1" log start=$SECONDS result; shift; log="$LOGS/${name// /-}.log"
+  "$@" >"$log" 2>&1; result=$?
+  case $result in 0) result=ok;; 77) result=skipped;; *) result=FAILED; FAILED=$((FAILED + 1));; esac
+  printf '%-14s %-8s %4ss  %s\n' "$name" "$result" $((SECONDS - start)) "$log"
+  [[ $result != FAILED ]] || { grep -E '✘|error:|\(fail\)' "$log" || grep -iE 'error|fail' "$log" || tail -5 "$log"; } | sort -u | head -8 | cut -c1-240 | sed 's/^/    /'
+  [[ $result != skipped ]] || sed 's/^/    /' "$log"
+}
+
+private() { # Files that Git has or would add
+  local found=0 files=() file user; while IFS= read -r -d '' file; do [[ -f "$file" ]] && files+=("$file"); done < <(git ls-files -co --exclude-standard -z)
+  ban() { # what, grep options and pattern
+    local what="$1" hits; shift
+    # 1 is "nothing found". Anything above it, such as a pattern that is not valid, means that nothing was searched.
+    hits="$(grep -InE "$@" -- "${files[@]}")" || [[ $? == 1 ]] || { found=1; echo "error: the search for $what did not work"; }
+    # Only the place is shown, so a secret does not end up in a log.
+    [[ -z "$hits" ]] || { found=1; cut -d: -f1,2 <<<"$hits" | sed "s/^/error: $what in /"; }
+  }
+  ban "a private key" -e '-----BEGIN [A-Z ]*PRIVATE KEY'
+  ban "an access key" -e '\b(sk-(ant|proj|svcacct|admin|live|test)-[A-Za-z0-9_-]{16,}|sk-[A-Za-z0-9]{32,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|xox[abprs]-[A-Za-z0-9-]{20,}|ntn_[A-Za-z0-9]{40,}|secret_[A-Za-z0-9]{40,}|AIza[A-Za-z0-9_-]{35}|[sr]k_live_[A-Za-z0-9]{16,}|GOCSPX-[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_-]{20,}\.eyJ[A-Za-z0-9_-]{20,})'
+  user="$(id -un)"; [[ ${#user} -lt 3 ]] || ban "your home folder" -e "/(Users|home)/$user\b"
+  user="$(git config user.email || true)"; [[ -z "$user" ]] || ban "your email address" -iF -e "$user"
+  [[ ! -s scripts/local/private-words ]] || ban "a private word" -if scripts/local/private-words
+  for file in "${files[@]}"; do
+    case "$file" in *.p8|*.p12|*.pem|*.cer|*.mobileprovision|.env|*/.env|.env.*|*private-key*) found=1; echo "error: $file must not be in the repo";; esac
+    [[ $(stat -f %z "$file") -lt 5000000 ]] || { found=1; echo "error: $file is larger than 5 MB"; }
+  done
+  [[ $found == 0 ]] && echo "${#files[@]} files, nothing private"
+}
+shell_scripts() {
+  command -v shellcheck >/dev/null || { echo "shellcheck is not installed (brew install shellcheck)"; return 77; }
+  local files; files="$(grep -lE '^#!/bin/(ba)?sh' scripts/* 2>/dev/null)"
+  # shellcheck disable=SC2086
+  shellcheck -x -S warning $files
+}
+types() { local bad=0 module; for module in Sources/*; do module="$(basename "$module")"
+  case "$module" in ShellStore|ShellMCP|ShellUpdates|ShellTesting) continue;; esac # The build covers these.
+  echo "$module"; scripts/typecheck "$module" || bad=1; done; return $bad; }
+web_pages() { # The built pages belong to these sources. That needs no Bun; their own tests do.
+  local list bad=0
+  for list in Sources/*/Resources/*/sources.sha256; do (cd web && shasum -a 256 -c --quiet "../$list") || bad=1; done
+  [[ $bad == 0 ]] || { echo "error: run bun run build in web"; return 1; }
+  command -v bun >/dev/null || { echo "The built pages match their sources. bun is not installed, so their tests did not run."; return 77; }
+  [[ -d web/node_modules ]] || (cd web && bun install --frozen-lockfile) || return 1
+  (cd web && bun run test && bun run types && bun run check)
+}
+app() { local built definition; for definition in "" Apps/Definitions/*.env; do
+  [[ -z "$definition" || -f "$definition" ]] || continue
+  definition="${definition:+$(basename "$definition" .env)}"; echo "${definition:-App.env}"
+  # shellcheck source=scripts/app-env
+  built="$(SHELL_APP="$definition"; source scripts/app-env; echo "build/$APP_NAME.app")"
+  SHELL_APP="$definition" scripts/build-app debug && codesign --verify --deep --strict --verbose=1 "$built" && plutil -lint "$built/Contents/Info.plist" || return 1
+done; }
+
+step "private data" private
+step scripts shell_scripts
+step apps scripts/check-apps
+[[ -d Vendor/CDuckDB.xcframework ]] || step setup scripts/setup
+step types types
+step tests scripts/swiftw test
+step "web pages" web_pages
+step app app
+step texts scripts/strings --check
+[[ "${1:-}" != --full ]] || step release scripts/release --dry-run --no-check
+if [[ $FAILED == 0 ]]; then echo "All checks passed."; else echo "$FAILED failed."; exit 1; fi

@@ -1,0 +1,12 @@
+.build/
+build/
+.swiftpm/
+*.xcodeproj
+.DS_Store
+scripts/local/
+.env*
+*.p8
+*.p12
+Resources/debug.provisionprofile
+Vendor/
+node_modules/

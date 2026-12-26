@@ -1,0 +1,3728 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "“%@” cannot be added." : {
+
+    },
+    "“%@” cannot be played in a note. Save it as MP4, MOV, MP3 or M4A first." : {
+
+    },
+    "“%@” could not be read." : {
+
+    },
+    "“%@” has an answer that does not fit." : {
+
+    },
+    "“%@” has too much text for a chat." : {
+
+    },
+    "“%@” is no longer there." : {
+
+    },
+    "“%@” is not a date." : {
+
+    },
+    "“%@” is not a table name." : {
+
+    },
+    "“%@” is not a time zone." : {
+
+    },
+    "“%@” is now: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "“%1$@” is now: %2$@"
+          }
+        }
+      }
+    },
+    "“%@” is too large." : {
+
+    },
+    "“%@” is too large. A video or sound can have up to 2 GB." : {
+
+    },
+    "“%@” stops if you quit now." : {
+
+    },
+    "{kind}: {names}. From {low} to {high}." : {
+
+    },
+    "{number} of {count}" : {
+
+    },
+    "{place}, empty" : {
+
+    },
+    "{place}: {value}" : {
+
+    },
+    "{shown} of {count} rows" : {
+
+    },
+    "**%@ %@ is available.** You have %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "**%1$@ %2$@ is available.** You have %3$@."
+          }
+        }
+      }
+    },
+    "**Tip.** Press %@ to search pages, commands and records." : {
+
+    },
+    "**You’re offline.** Showing what was saved on this Mac." : {
+
+    },
+    "%@" : {
+
+    },
+    "%@ “%@” works only inside %@ for now." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ “%2$@” works only inside %3$@ for now."
+          }
+        }
+      }
+    },
+    "%@ (needs setup)" : {
+
+    },
+    "%@ (not available)" : {
+
+    },
+    "%@ (not installed)" : {
+
+    },
+    "%@ (optional)" : {
+
+    },
+    "%@ %@ is available" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ is available"
+          }
+        }
+      }
+    },
+    "%@ %@ is the newest version found." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ is the newest version found."
+          }
+        }
+      }
+    },
+    "%@ allows no more requests for now." : {
+
+    },
+    "%@ answered, but not as expected." : {
+
+    },
+    "%@ asks for your approval" : {
+
+    },
+    "%@ backs up its data, closes and opens again by itself." : {
+
+    },
+    "%@ can’t be used from other apps." : {
+
+    },
+    "%@ cannot look at pictures. Remove them or choose another agent." : {
+
+    },
+    "%@ changed" : {
+
+    },
+    "%@ connected" : {
+
+    },
+    "%@ could not find what was asked for." : {
+
+    },
+    "%@ could not sign you in (%@)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ could not sign you in (%2$@)."
+          }
+        }
+      }
+    },
+    "%@ did not make the change." : {
+
+    },
+    "%@ did not work" : {
+
+    },
+    "%@ disconnected. Synced data stays on this Mac, hidden from AI tools." : {
+
+    },
+    "%@ disconnected. Synced data stays on this Mac." : {
+
+    },
+    "%@ does not accept the client ID or secret." : {
+
+    },
+    "%@ does not accept these settings." : {
+
+    },
+    "%@ does not accept this sign-in." : {
+
+    },
+    "%@ does not accept this." : {
+
+    },
+    "%@ does not use a browser sign-in." : {
+
+    },
+    "%@ does this, whichever agent answers in the chat." : {
+
+    },
+    "%@ failed" : {
+
+    },
+    "%@ found these on your Mac. They can read from the app; changes still need your approval." : {
+
+    },
+    "%@ has no services to connect to." : {
+
+    },
+    "%@ has no table “%@”." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ has no table “%2$@”."
+          }
+        }
+      }
+    },
+    "%@ Help" : {
+
+    },
+    "%@ is already used by “%@” in the menu bar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ is already used by “%2$@” in the menu bar."
+          }
+        }
+      }
+    },
+    "%@ is already used by “%@”." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ is already used by “%2$@”."
+          }
+        }
+      }
+    },
+    "%@ is already used." : {
+
+    },
+    "%@ is done" : {
+
+    },
+    "%@ is having problems right now." : {
+
+    },
+    "%@ is limiting requests right now." : {
+
+    },
+    "%@ is not available on this Mac now. Chats are named after their first message." : {
+
+    },
+    "%@ is not installed on this Mac." : {
+
+    },
+    "%@ is not signed in." : {
+
+    },
+    "%@ is running" : {
+
+    },
+    "%@ is still connected" : {
+
+    },
+    "%@ is still working on your data. Quit again when it is done." : {
+
+    },
+    "%@ keeps sending the same page, so reading stopped." : {
+
+    },
+    "%@ keeps sending this app to another address." : {
+
+    },
+    "%@ lists nothing for “%@”." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ lists nothing for “%2$@”."
+          }
+        }
+      }
+    },
+    "%@ needs an OAuth client of your own. Register one with the redirect address below, then paste its details here." : {
+
+    },
+    "%@ needs no license." : {
+
+    },
+    "%@ needs no permissions." : {
+
+    },
+    "%@ no longer accepts this sign-in." : {
+
+    },
+    "%@ refused the request (code %lld)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ refused the request (code %2$lld)."
+          }
+        }
+      }
+    },
+    "%@ sent a reply that could not be read." : {
+
+    },
+    "%@ sent more in one reply than this app takes." : {
+
+    },
+    "%@ sent more pages than this app reads." : {
+
+    },
+    "%@ sent more rows than this app reads in one sync." : {
+
+    },
+    "%@ sent something this app does not understand (%@)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ sent something this app does not understand (%2$@)."
+          }
+        }
+      }
+    },
+    "%@ sent this app to an address it may not use, so it stopped." : {
+
+    },
+    "%@ settings" : {
+
+    },
+    "%@ stopped before it finished." : {
+
+    },
+    "%@ stopped: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ stopped: %2$@"
+          }
+        }
+      }
+    },
+    "%@ took too long to answer." : {
+
+    },
+    "%@ wants to make a change" : {
+
+    },
+    "%@ was built without a chat agent." : {
+
+    },
+    "%@ was not given access." : {
+
+    },
+    "%@: %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$lld of %3$lld"
+          }
+        }
+      }
+    },
+    "%@: %lld rows read" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$lld rows read"
+          }
+        }
+      }
+    },
+    "%lld changes wait for you" : {
+
+    },
+    "%lld issues read" : {
+
+    },
+    "%lld jobs are still running" : {
+
+    },
+    "%lld jobs are still running. %@ waits for them, backs up its data, then installs the update." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld jobs are still running. %2$@ waits for them, backs up its data, then installs the update."
+          }
+        }
+      }
+    },
+    "%lld jobs running" : {
+
+    },
+    "%lld more" : {
+
+    },
+    "%lld need attention" : {
+
+    },
+    "%lld percent" : {
+
+    },
+    "%lld points" : {
+
+    },
+    "%lld repositories read" : {
+
+    },
+    "%lld rows read from %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld rows read from %2$@."
+          }
+        }
+      }
+    },
+    "%lld selected" : {
+
+    },
+    "%lld steps, %lld did not work: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld steps, %2$lld did not work: %3$@"
+          }
+        }
+      }
+    },
+    "%lld steps: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld steps: %2$@"
+          }
+        }
+      }
+    },
+    "%lld waiting on you" : {
+
+    },
+    "^[%lld more row](inflect: true)" : {
+
+    },
+    "1 change waits for you" : {
+
+    },
+    "1 job is still running" : {
+
+    },
+    "1 job is still running. %@ waits for it, backs up its data, then installs the update." : {
+
+    },
+    "1 job running" : {
+
+    },
+    "1 needs attention" : {
+
+    },
+    "A change needs your approval." : {
+
+    },
+    "A CSV or JSON file on the web." : {
+
+    },
+    "A key for %@ has a line break in it." : {
+
+    },
+    "A message can have %lld files at most." : {
+
+    },
+    "A newer version is already in Applications." : {
+
+    },
+    "A pie chart needs numbers above zero." : {
+
+    },
+    "A row holds a number that JSON can’t store." : {
+
+    },
+    "A table can have up to {rows} rows and {columns} columns." : {
+
+    },
+    "A to Z" : {
+
+    },
+    "About" : {
+
+    },
+    "About %@" : {
+
+    },
+    "Accent color" : {
+
+    },
+    "Accessibility" : {
+
+    },
+    "Acknowledgments" : {
+
+    },
+    "Actions for {name}" : {
+
+    },
+    "Activate" : {
+
+    },
+    "Active" : {
+
+    },
+    "Add" : {
+
+    },
+    "Add a link" : {
+
+    },
+    "Add a note: “%@”" : {
+
+    },
+    "Add a photo" : {
+
+    },
+    "Add a picture of it instead." : {
+
+    },
+    "Add a picture, a PDF or a text file." : {
+
+    },
+    "Add a project: %@" : {
+
+    },
+    "Add an API key" : {
+
+    },
+    "Add an option" : {
+
+    },
+    "Add column" : {
+
+    },
+    "Add Files" : {
+
+    },
+    "Add Key…" : {
+
+    },
+    "Add photos. You can also paste or drop them." : {
+
+    },
+    "Add pictures, PDFs or text files" : {
+
+    },
+    "Add row" : {
+
+    },
+    "Add the part you want to ask about." : {
+
+    },
+    "Add your Anthropic API key first." : {
+
+    },
+    "Add your Anthropic API key." : {
+
+    },
+    "Add your own client ID for %@ first." : {
+
+    },
+    "Added in the last 6 weeks" : {
+
+    },
+    "Added the project “%@”." : {
+
+    },
+    "Adding the photo" : {
+
+    },
+    "Address" : {
+
+    },
+    "Address on YouTube, Vimeo or Loom" : {
+
+    },
+    "Address or file" : {
+
+    },
+    "Adds a project." : {
+
+    },
+    "Advertising" : {
+
+    },
+    "After a crash: Apple’s report of where in the code it happened, with the Mac model and the app and macOS version. User names and error texts are taken out first." : {
+
+    },
+    "Agent" : {
+
+    },
+    "Agent access" : {
+
+    },
+    "Agent in chat" : {
+
+    },
+    "AI" : {
+
+    },
+    "AI tools asked for these changes. Nothing happens until you approve." : {
+
+    },
+    "All categories" : {
+
+    },
+    "All done." : {
+
+    },
+    "All working" : {
+
+    },
+    "Allow access" : {
+
+    },
+    "Allow it at %@, or turn that table off." : {
+
+    },
+    "Allow it in System Settings, under Privacy & Security." : {
+
+    },
+    "Allow…" : {
+
+    },
+    "Allowed" : {
+
+    },
+    "Already up to date." : {
+
+    },
+    "Also made before every update. The last 20 are kept." : {
+
+    },
+    "Always" : {
+
+    },
+    "Always on" : {
+
+    },
+    "An account with %@. You sign in on its own page, in the browser." : {
+
+    },
+    "An AI tool replaced this text." : {
+
+    },
+    "An https link to a CSV or JSON file. If the file needs an access token, add it after a space." : {
+
+    },
+    "An OAuth client of your own. You register one with %@ once, and the next step shows the address to give it." : {
+
+    },
+    "An older backup was restored" : {
+
+    },
+    "Analytics" : {
+
+    },
+    "And %lld more" : {
+
+    },
+    "Another account" : {
+
+    },
+    "Another app called %@ is already in Applications." : {
+
+    },
+    "Another copy of the app is already open." : {
+
+    },
+    "Anthropic did not accept your API key." : {
+
+    },
+    "Anthropic is busy right now." : {
+
+    },
+    "Anthropic refused the request: %@" : {
+
+    },
+    "Any other AI tool" : {
+
+    },
+    "API key" : {
+
+    },
+    "App data" : {
+
+    },
+    "App Sandbox" : {
+
+    },
+    "Apple Intelligence" : {
+
+    },
+    "Apple Intelligence could not finish: %@" : {
+
+    },
+    "Apple Intelligence declined to answer this." : {
+
+    },
+    "Apple Intelligence declined to summarize this." : {
+
+    },
+    "Apple Intelligence did not get to an answer." : {
+
+    },
+    "Apple Intelligence does not support this language yet." : {
+
+    },
+    "Apple Intelligence found nothing to summarize." : {
+
+    },
+    "Apple Intelligence gave no answer." : {
+
+    },
+    "Apple Intelligence is busy right now." : {
+
+    },
+    "Apple Intelligence is turned off." : {
+
+    },
+    "Approval needed" : {
+
+    },
+    "Approve" : {
+
+    },
+    "Approve Once" : {
+
+    },
+    "Approved" : {
+
+    },
+    "Approved and used" : {
+
+    },
+    "Approved once, for this exact request." : {
+
+    },
+    "Apps work best from there." : {
+
+    },
+    "Area chart" : {
+
+    },
+    "Ask about anything in %@." : {
+
+    },
+    "Ask again and replace this reply" : {
+
+    },
+    "Ask anything" : {
+
+    },
+    "Ask for something shorter or choose another agent." : {
+
+    },
+    "Ask for the change again." : {
+
+    },
+    "Ask in a simpler way or choose another agent." : {
+
+    },
+    "Ask in another way or choose another agent." : {
+
+    },
+    "Asked by %@" : {
+
+    },
+    "Asks before installing." : {
+
+    },
+    "Asks for" : {
+
+    },
+    "Attach diagnostics (recent logs, app and macOS version)" : {
+
+    },
+    "Automation" : {
+
+    },
+    "Back" : {
+
+    },
+    "Back online" : {
+
+    },
+    "Back to %@" : {
+
+    },
+    "Back to Chat" : {
+
+    },
+    "Back Up Now" : {
+
+    },
+    "Background color" : {
+
+    },
+    "Background engine" : {
+
+    },
+    "Backing up…" : {
+
+    },
+    "Backup made" : {
+
+    },
+    "Backup restored" : {
+
+    },
+    "Backups" : {
+
+    },
+    "Bar chart" : {
+
+    },
+    "Before an update" : {
+
+    },
+    "Before restoring a backup" : {
+
+    },
+    "Before the data was upgraded" : {
+
+    },
+    "Blocked" : {
+
+    },
+    "Blocks" : {
+
+    },
+    "Blue" : {
+
+    },
+    "Bold" : {
+
+    },
+    "Bring All to Front" : {
+
+    },
+    "Brings its data to this Mac, where the chat can read it." : {
+
+    },
+    "Brown" : {
+
+    },
+    "Bulleted list" : {
+
+    },
+    "bullets, points" : {
+
+    },
+    "callout, box, info, hint, attention" : {
+
+    },
+    "Camera" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cancel %@" : {
+
+    },
+    "Cancel Update" : {
+
+    },
+    "Category" : {
+
+    },
+    "Caution" : {
+
+    },
+    "Change %@" : {
+
+    },
+    "Change client ID…" : {
+
+    },
+    "Change Due Date" : {
+
+    },
+    "Change filter" : {
+
+    },
+    "Change Project Status" : {
+
+    },
+    "Change Status" : {
+
+    },
+    "Change the project “%@”: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Change the project “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "Change…" : {
+
+    },
+    "Changes" : {
+
+    },
+    "Changes need my approval" : {
+
+    },
+    "Chart" : {
+
+    },
+    "Chat" : {
+
+    },
+    "Chat deleted" : {
+
+    },
+    "Chat History" : {
+
+    },
+    "Chat width" : {
+
+    },
+    "Chats" : {
+
+    },
+    "Check both, then sign in again." : {
+
+    },
+    "Check for updates automatically" : {
+
+    },
+    "Check for Updates…" : {
+
+    },
+    "Check it, then connect again." : {
+
+    },
+    "Check it, then try again." : {
+
+    },
+    "Check its permissions, then reconnect." : {
+
+    },
+    "Check list" : {
+
+    },
+    "Check Now" : {
+
+    },
+    "Check that no other app is holding it, then try again." : {
+
+    },
+    "Check that you copied all of it, then try again." : {
+
+    },
+    "Check that you copied the whole key." : {
+
+    },
+    "Check the answers in the setup form." : {
+
+    },
+    "Check the key in Settings." : {
+
+    },
+    "Check what this sign-in may see." : {
+
+    },
+    "Check your connection, then try again." : {
+
+    },
+    "Checkbox" : {
+
+    },
+    "Checked" : {
+
+    },
+    "Checked first" : {
+
+    },
+    "Checking" : {
+
+    },
+    "Checking for updates" : {
+
+    },
+    "Checking…" : {
+
+    },
+    "Choose" : {
+
+    },
+    "Choose a CSV, JSON or Parquet file." : {
+
+    },
+    "Choose a date" : {
+
+    },
+    "Choose a Date" : {
+
+    },
+    "Choose a File…" : {
+
+    },
+    "Choose a folder for the CSV files." : {
+
+    },
+    "Choose a later start date or fewer tables." : {
+
+    },
+    "Choose a photo" : {
+
+    },
+    "Choose a status" : {
+
+    },
+    "Choose All" : {
+
+    },
+    "Choose an item in the list." : {
+
+    },
+    "Choose another agent." : {
+
+    },
+    "Choose another backup." : {
+
+    },
+    "Choose another shortcut." : {
+
+    },
+    "Choose fewer tables or a later start date." : {
+
+    },
+    "Choose Files…" : {
+
+    },
+    "Choose photos to add. The app keeps its own copies." : {
+
+    },
+    "Choose videos or sounds to add. The app keeps its own copies." : {
+
+    },
+    "Choose…" : {
+
+    },
+    "citation" : {
+
+    },
+    "Claude Code and Codex are not available in this copy." : {
+
+    },
+    "Claude Code did not answer. Open Terminal and run “claude” to check it." : {
+
+    },
+    "Claude declined to answer this." : {
+
+    },
+    "Claude Desktop’s settings file is not valid, so nothing was changed." : {
+
+    },
+    "Clear" : {
+
+    },
+    "Clear %@" : {
+
+    },
+    "Clear contents" : {
+
+    },
+    "Click a shortcut, then press the new keys. Esc cancels, Delete clears." : {
+
+    },
+    "Client ID" : {
+
+    },
+    "Client secret" : {
+
+    },
+    "Close" : {
+
+    },
+    "Close section" : {
+
+    },
+    "Close Tab" : {
+
+    },
+    "Code block" : {
+
+    },
+    "Code in the text" : {
+
+    },
+    "Collapse Sidebar" : {
+
+    },
+    "Collecting diagnostics…" : {
+
+    },
+    "Color" : {
+
+    },
+    "Color of {name}" : {
+
+    },
+    "Column {number}" : {
+
+    },
+    "Column actions" : {
+
+    },
+    "Column type" : {
+
+    },
+    "Command Palette…" : {
+
+    },
+    "Connect" : {
+
+    },
+    "Connect %@" : {
+
+    },
+    "Connect a service" : {
+
+    },
+    "Connect an AI tool" : {
+
+    },
+    "Connect Another Account" : {
+
+    },
+    "Connect one, then try again." : {
+
+    },
+    "Connect other AI tools" : {
+
+    },
+    "Connect your AI tool" : {
+
+    },
+    "Connect…" : {
+
+    },
+    "Connected" : {
+
+    },
+    "Connected tools cannot reach %@ while access is set to Never. The chat in this app still can." : {
+
+    },
+    "Connecting" : {
+
+    },
+    "Connections" : {
+
+    },
+    "Contains" : {
+
+    },
+    "contains {text}" : {
+
+    },
+    "Continue" : {
+
+    },
+    "Convert it with CAST(… AS VARCHAR)." : {
+
+    },
+    "Copied" : {
+
+    },
+    "Copy" : {
+
+    },
+    "Copy as CSV" : {
+
+    },
+    "Copy as Image" : {
+
+    },
+    "Copy Redirect Address" : {
+
+    },
+    "Copy Reply" : {
+
+    },
+    "Copy Setup" : {
+
+    },
+    "Create a project" : {
+
+    },
+    "Create a token that can read Metadata and Issues." : {
+
+    },
+    "Create an internal integration, then share your databases with it in Notion." : {
+
+    },
+    "Create Note" : {
+
+    },
+    "Create one, or drop a Markdown file here." : {
+
+    },
+    "Create Project" : {
+
+    },
+    "Created %@" : {
+
+    },
+    "Customers and sales" : {
+
+    },
+    "Cut" : {
+
+    },
+    "Dark" : {
+
+    },
+    "Data" : {
+
+    },
+    "Date" : {
+
+    },
+    "Default model" : {
+
+    },
+    "delete" : {
+      "comment" : "The word a person types to confirm deleting all data"
+    },
+    "Delete" : {
+
+    },
+    "Delete all my data" : {
+
+    },
+    "Delete all your data?" : {
+
+    },
+    "Delete Chat" : {
+
+    },
+    "Delete Everything" : {
+
+    },
+    "Delete table" : {
+
+    },
+    "Delete the note “%@”" : {
+
+    },
+    "Delete…" : {
+
+    },
+    "Deleted “%@”" : {
+
+    },
+    "Deleted %lld items" : {
+
+    },
+    "Deleting…" : {
+
+    },
+    "Description" : {
+
+    },
+    "Dictate" : {
+
+    },
+    "Dictation could not start." : {
+
+    },
+    "Dictation does not support %@ yet." : {
+
+    },
+    "Dictation is already on." : {
+
+    },
+    "Disconnect" : {
+
+    },
+    "Disconnect %@" : {
+
+    },
+    "Dismiss" : {
+
+    },
+    "Dismiss %@" : {
+
+    },
+    "Dismiss tip" : {
+
+    },
+    "Divider" : {
+
+    },
+    "Document" : {
+
+    },
+    "Done" : {
+
+    },
+    "Download it again, then retry." : {
+
+    },
+    "Download progress" : {
+
+    },
+    "Downloading the update" : {
+
+    },
+    "Downloading the update…" : {
+
+    },
+    "Downloading…" : {
+
+    },
+    "Drag to move {name}, or click for actions" : {
+
+    },
+    "Drag to resize. Double-click to reset." : {
+
+    },
+    "Drag to use this in another app" : {
+
+    },
+    "Drop Markdown or text files here." : {
+
+    },
+    "Due" : {
+
+    },
+    "due %@" : {
+
+    },
+    "Due date" : {
+
+    },
+    "Duplicate" : {
+
+    },
+    "Each change is approved once, for that exact request." : {
+
+    },
+    "Each one is asked for the first time a feature needs it. You can change your answer in System Settings." : {
+
+    },
+    "Edit" : {
+
+    },
+    "Edit options" : {
+
+    },
+    "Email" : {
+
+    },
+    "Empty" : {
+
+    },
+    "Engine" : {
+
+    },
+    "Enter a license key to keep using the app." : {
+
+    },
+    "Enter a link that starts with https://." : {
+
+    },
+    "Enter Full Screen" : {
+
+    },
+    "Enter something to connect with." : {
+
+    },
+    "Exact request" : {
+
+    },
+    "Expand Sidebar" : {
+
+    },
+    "Expired" : {
+
+    },
+    "Expires %@" : {
+
+    },
+    "Export" : {
+
+    },
+    "Export all data" : {
+
+    },
+    "Export all my data" : {
+
+    },
+    "Export as %@…" : {
+
+    },
+    "Export as CSV…" : {
+
+    },
+    "Export as PDF…" : {
+
+    },
+    "Export Here" : {
+
+    },
+    "Export Page…" : {
+
+    },
+    "Export started. The sidebar shows it until it is ready." : {
+
+    },
+    "Export started. You get a notification when it is ready." : {
+
+    },
+    "Export…" : {
+
+    },
+    "Feedback" : {
+
+    },
+    "Feedback cannot be sent from here" : {
+
+    },
+    "Feedback sent. Thank you." : {
+
+    },
+    "File" : {
+
+    },
+    "File %@" : {
+
+    },
+    "File link" : {
+
+    },
+    "Fill in “%@”." : {
+
+    },
+    "Fill in “%@”. This sign-in has: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Fill in “%1$@”. This sign-in has: %2$@"
+          }
+        }
+      }
+    },
+    "film, movie, audio, music, YouTube, Vimeo, Loom, embed" : {
+
+    },
+    "Filter" : {
+
+    },
+    "Filter {name}" : {
+
+    },
+    "Find" : {
+
+    },
+    "Find Next" : {
+
+    },
+    "Find Notes" : {
+
+    },
+    "Find or add a status" : {
+
+    },
+    "Find Previous" : {
+
+    },
+    "Find Projects" : {
+
+    },
+    "Find…" : {
+
+    },
+    "Finding databases…" : {
+
+    },
+    "Finishing up before restarting" : {
+
+    },
+    "First steps" : {
+
+    },
+    "Fit to width" : {
+
+    },
+    "Fix or remove %@, then try again." : {
+
+    },
+    "Format" : {
+
+    },
+    "Formatting" : {
+
+    },
+    "Forward" : {
+
+    },
+    "From %@ to %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "From %1$@ to %2$@."
+          }
+        }
+      }
+    },
+    "Full Disk Access" : {
+
+    },
+    "General" : {
+
+    },
+    "Getting dictation ready. Click to stop." : {
+
+    },
+    "Getting ready" : {
+
+    },
+    "GitHub sent a reply that could not be read." : {
+
+    },
+    "Give the table a name." : {
+
+    },
+    "Gives a short summary of a note. The note does not change." : {
+
+    },
+    "Gives the notes that contain some words, newest first." : {
+
+    },
+    "Gives the projects that contain some words, newest first." : {
+
+    },
+    "Go to %@" : {
+
+    },
+    "Goes to the maker of %@." : {
+
+    },
+    "graph, bar, line, area, pie, diagram" : {
+
+    },
+    "Graphite" : {
+
+    },
+    "Gray" : {
+
+    },
+    "Green" : {
+
+    },
+    "grid, columns, rows" : {
+
+    },
+    "Heading 1" : {
+
+    },
+    "Heading 2" : {
+
+    },
+    "Heading 3" : {
+
+    },
+    "Heading column" : {
+
+    },
+    "Heading of column {column}" : {
+
+    },
+    "Heading row" : {
+
+    },
+    "Help" : {
+
+    },
+    "Hidden key ending in %@" : {
+
+    },
+    "Hide" : {
+
+    },
+    "Hide %@" : {
+
+    },
+    "Hide chat" : {
+
+    },
+    "Hide first steps" : {
+
+    },
+    "Hide key" : {
+
+    },
+    "Hide Others" : {
+
+    },
+    "Highest first" : {
+
+    },
+    "Highlight" : {
+
+    },
+    "Hold Command and click to open {address}" : {
+
+    },
+    "Home" : {
+
+    },
+    "I approved this change: %@" : {
+
+    },
+    "I rejected this change: %@" : {
+
+    },
+    "Icons only" : {
+
+    },
+    "If you hide this, the restart still happens when the work is done." : {
+
+    },
+    "image, picture" : {
+
+    },
+    "Important" : {
+
+    },
+    "In ^[%lld table](inflect: true)" : {
+
+    },
+    "In progress" : {
+
+    },
+    "Include ⌘, ⌥ or ⌃." : {
+
+    },
+    "Insert" : {
+
+    },
+    "Insert above" : {
+
+    },
+    "Insert below" : {
+
+    },
+    "Insert left" : {
+
+    },
+    "Insert right" : {
+
+    },
+    "Insert Summary" : {
+
+    },
+    "Install and Relaunch" : {
+
+    },
+    "Install the app again." : {
+
+    },
+    "Install the latest version, then try again." : {
+
+    },
+    "Installing the update" : {
+
+    },
+    "Installing the update…" : {
+
+    },
+    "Integration" : {
+
+    },
+    "Integration token" : {
+
+    },
+    "Integrations" : {
+
+    },
+    "Is empty" : {
+
+    },
+    "Is not empty" : {
+
+    },
+    "It expired or was already decided. Ask for the change again if you still want it." : {
+
+    },
+    "It has to start with https." : {
+
+    },
+    "It restarts by itself. Try again in a moment." : {
+
+    },
+    "It runs in the App Sandbox, which keeps it apart from the other apps on this Mac. It cannot start them, and other AI tools cannot connect to it. The chat works with your own Anthropic API key, which you add in Settings, under AI." : {
+
+    },
+    "It says: %@" : {
+
+    },
+    "Italic" : {
+
+    },
+    "Its menu shows running jobs, and opens the app and its settings from anywhere." : {
+
+    },
+    "Keep Running" : {
+
+    },
+    "Keep This Text" : {
+
+    },
+    "Keep your key. You need it to activate again." : {
+
+    },
+    "Key" : {
+
+    },
+    "Key shown" : {
+
+    },
+    "Keyboard Shortcuts" : {
+
+    },
+    "Keys are kept in the Keychain. Only this app can read them." : {
+
+    },
+    "Keys are kept in the login Keychain, because this is a local build. macOS may ask before a rebuilt app can read a saved key." : {
+
+    },
+    "Large data" : {
+
+    },
+    "Last sync" : {
+
+    },
+    "Last sync failed" : {
+
+    },
+    "Last synced" : {
+
+    },
+    "Later" : {
+
+    },
+    "Leave empty to keep it" : {
+
+    },
+    "Lets Claude Code or Codex work with your projects and notes." : {
+
+    },
+    "License" : {
+
+    },
+    "License key" : {
+
+    },
+    "Licensed to %@" : {
+
+    },
+    "Light" : {
+
+    },
+    "Line chart" : {
+
+    },
+    "line, rule, separator" : {
+
+    },
+    "Link" : {
+
+    },
+    "Link to" : {
+
+    },
+    "Link to the file" : {
+
+    },
+    "List" : {
+
+    },
+    "List width" : {
+
+    },
+    "Loaded from {site} when you press Play" : {
+
+    },
+    "Loading" : {
+
+    },
+    "Look at It First" : {
+
+    },
+    "Lowest first" : {
+
+    },
+    "macOS could not change this setting." : {
+
+    },
+    "macOS did not let the app use this saved key." : {
+
+    },
+    "macOS is still getting the model ready." : {
+
+    },
+    "macOS needs your approval first." : {
+
+    },
+    "macOS opens the sign-in page of %@. %@ never sees your password." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "macOS opens the sign-in page of %1$@. %2$@ never sees your password."
+          }
+        }
+      }
+    },
+    "macOS refused the shortcut." : {
+
+    },
+    "Made by you" : {
+
+    },
+    "Make a backup" : {
+
+    },
+    "Make it shorter or choose another agent." : {
+
+    },
+    "Markdown, kept as written" : {
+
+    },
+    "Marks a project as active, waiting or done." : {
+
+    },
+    "Match system" : {
+
+    },
+    "Merge All Windows" : {
+
+    },
+    "Message" : {
+
+    },
+    "Messages and email" : {
+
+    },
+    "Microphone" : {
+
+    },
+    "Minimize" : {
+
+    },
+    "Model" : {
+
+    },
+    "Month" : {
+
+    },
+    "Move %@ to your Applications folder?" : {
+
+    },
+    "Move down" : {
+
+    },
+    "Move or rename it, then try again." : {
+
+    },
+    "Move Tab to New Window" : {
+
+    },
+    "Move to Applications" : {
+
+    },
+    "Move up" : {
+
+    },
+    "My own API key" : {
+
+    },
+    "Name" : {
+
+    },
+    "Name chats and summarize notes" : {
+
+    },
+    "Name of {name}" : {
+
+    },
+    "Names of the features used, with times and counts, the app and macOS version, and a random number for this install. Never what you write, your records or your keys." : {
+
+    },
+    "Narrow Sidebar" : {
+
+    },
+    "Never" : {
+
+    },
+    "New Chat" : {
+
+    },
+    "New note" : {
+
+    },
+    "New Note" : {
+
+    },
+    "New Project" : {
+
+    },
+    "New Tab" : {
+
+    },
+    "Newest first" : {
+
+    },
+    "Next match" : {
+
+    },
+    "No" : {
+
+    },
+    "No agent in this app" : {
+
+    },
+    "No change waits for you any more." : {
+
+    },
+    "No chats yet" : {
+
+    },
+    "No data yet" : {
+
+    },
+    "no due date" : {
+
+    },
+    "No integrations" : {
+
+    },
+    "No license yet." : {
+
+    },
+    "No match" : {
+
+    },
+    "No matches" : {
+
+    },
+    "No microphone was found." : {
+
+    },
+    "No notes yet" : {
+
+    },
+    "No options yet" : {
+
+    },
+    "No projects yet" : {
+
+    },
+    "No rows match the filters." : {
+
+    },
+    "no shortcut" : {
+
+    },
+    "None" : {
+
+    },
+    "None. It only reads." : {
+
+    },
+    "Not allowed" : {
+
+    },
+    "Not asked yet" : {
+
+    },
+    "Not checked yet." : {
+
+    },
+    "Not everything was deleted. %@" : {
+
+    },
+    "Not installed" : {
+
+    },
+    "Not Now" : {
+
+    },
+    "Not started" : {
+
+    },
+    "Not synced yet" : {
+
+    },
+    "Not tested with a real account." : {
+
+    },
+    "Not tested yet" : {
+
+    },
+    "Note" : {
+
+    },
+    "Notes" : {
+
+    },
+    "notes “%@”" : {
+
+    },
+    "Nothing has this name" : {
+
+    },
+    "Nothing is reported to the app’s maker." : {
+
+    },
+    "Nothing is sent. This copy of %@ has no address for reports." : {
+
+    },
+    "Nothing selected" : {
+
+    },
+    "Notifications" : {
+
+    },
+    "Notion sent a reply that could not be read." : {
+
+    },
+    "Number" : {
+
+    },
+    "Numbered list" : {
+
+    },
+    "Numbers" : {
+
+    },
+    "numbers, ordered, steps" : {
+
+    },
+    "Off" : {
+
+    },
+    "OK" : {
+
+    },
+    "Oldest first" : {
+
+    },
+    "On this Mac" : {
+
+    },
+    "One folder with every record, in open formats. Saved keys are left out." : {
+
+    },
+    "One of the answers for %@ does not fit." : {
+
+    },
+    "Only needed for the agent that uses your own key." : {
+
+    },
+    "Only photos, videos and sounds can be added here." : {
+
+    },
+    "Only queries that read data can run here." : {
+
+    },
+    "Open" : {
+
+    },
+    "Open %@" : {
+
+    },
+    "Open AI Settings" : {
+
+    },
+    "Open at login" : {
+
+    },
+    "Open at login works only in the built app." : {
+
+    },
+    "Open in New Tab" : {
+
+    },
+    "Open Link" : {
+
+    },
+    "Open Note" : {
+
+    },
+    "Open Page" : {
+
+    },
+    "Open Project" : {
+
+    },
+    "Open projects" : {
+
+    },
+    "Open section" : {
+
+    },
+    "Open Settings" : {
+
+    },
+    "Open Settings, then AI." : {
+
+    },
+    "Open System Settings" : {
+
+    },
+    "Open Terminal, run “%@” and sign in." : {
+
+    },
+    "Open that one instead." : {
+
+    },
+    "Open this link outside the app?" : {
+
+    },
+    "Opens it" : {
+
+    },
+    "Opens the app on one of its pages." : {
+
+    },
+    "Or choose File > New Project at any time." : {
+
+    },
+    "Orange" : {
+
+    },
+    "Order of the options" : {
+
+    },
+    "Order of the options, reversed" : {
+
+    },
+    "Other" : {
+
+    },
+    "Other answer" : {
+
+    },
+    "Other…" : {
+
+    },
+    "Page" : {
+
+    },
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Paste" : {
+
+    },
+    "Paste and Match Style" : {
+
+    },
+    "Paste from Clipboard" : {
+
+    },
+    "Paste it again." : {
+
+    },
+    "Paste this into the tool’s MCP settings." : {
+
+    },
+    "Paste your key" : {
+
+    },
+    "Paste your license key" : {
+
+    },
+    "Payments and accounting" : {
+
+    },
+    "Permissions" : {
+
+    },
+    "Personal access token" : {
+
+    },
+    "Photo" : {
+
+    },
+    "Photos cannot be added here." : {
+
+    },
+    "Picture" : {
+
+    },
+    "Picture %@" : {
+
+    },
+    "Pie chart" : {
+
+    },
+    "Pink" : {
+
+    },
+    "Play {name}" : {
+
+    },
+    "Press keys…" : {
+
+    },
+    "Previous match" : {
+
+    },
+    "Privacy" : {
+
+    },
+    "Privacy…" : {
+
+    },
+    "Problem with the app?" : {
+
+    },
+    "Project" : {
+
+    },
+    "Project, %@" : {
+
+    },
+    "Projects" : {
+
+    },
+    "Projects and notes in one place, on this Mac." : {
+
+    },
+    "Purple" : {
+
+    },
+    "Queries can only read the app’s own tables, not files or web addresses." : {
+
+    },
+    "Quick capture" : {
+
+    },
+    "Quick Capture" : {
+
+    },
+    "Quick Look" : {
+
+    },
+    "Quit" : {
+
+    },
+    "Quit %@" : {
+
+    },
+    "Quit and reopen %@ to use it." : {
+
+    },
+    "Quit Anyway" : {
+
+    },
+    "Quit it, then try again." : {
+
+    },
+    "Quote" : {
+
+    },
+    "Read" : {
+
+    },
+    "Read and write" : {
+
+    },
+    "Read fewer rows or columns, or add a filter." : {
+
+    },
+    "Reading %@ takes too long, so it stopped." : {
+
+    },
+    "Reading %@…" : {
+
+    },
+    "Reading issues…" : {
+
+    },
+    "Reading repositories…" : {
+
+    },
+    "Reading the text…" : {
+
+    },
+    "Reads" : {
+
+    },
+    "Ready. %@" : {
+
+    },
+    "Recent" : {
+
+    },
+    "Recent logs are attached only if you agree." : {
+
+    },
+    "Reconnect" : {
+
+    },
+    "Reconnect %@" : {
+
+    },
+    "Reconnect to continue." : {
+
+    },
+    "Reconnect…" : {
+
+    },
+    "Records" : {
+
+    },
+    "Red" : {
+
+    },
+    "Redirect address" : {
+
+    },
+    "Redo" : {
+
+    },
+    "Register a client" : {
+
+    },
+    "Reject" : {
+
+    },
+    "Rejected" : {
+
+    },
+    "Relaunch Now" : {
+
+    },
+    "Release notes" : {
+
+    },
+    "Release Notes" : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove {name}" : {
+
+    },
+    "Remove %@" : {
+
+    },
+    "Remove filter" : {
+
+    },
+    "Remove License" : {
+
+    },
+    "Remove License…" : {
+
+    },
+    "Remove link" : {
+
+    },
+    "Remove photo" : {
+
+    },
+    "Remove section" : {
+
+    },
+    "Remove sound" : {
+
+    },
+    "Remove the license from this Mac?" : {
+
+    },
+    "Remove this shortcut" : {
+
+    },
+    "Remove video" : {
+
+    },
+    "Removes it from “%@”" : {
+
+    },
+    "Removes records, connections, backups and saved keys from this Mac." : {
+
+    },
+    "Removes the sign-in. The tables stay on this Mac." : {
+
+    },
+    "Rename" : {
+
+    },
+    "Rename Chat" : {
+
+    },
+    "Rename Project" : {
+
+    },
+    "Rename…" : {
+
+    },
+    "Replace" : {
+
+    },
+    "Replace the files that are already there?" : {
+
+    },
+    "Replace the note “%@” with “%@”" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Replace the note “%1$@” with “%2$@”"
+          }
+        }
+      }
+    },
+    "Replace…" : {
+
+    },
+    "Requests from other AI tools are refused." : {
+
+    },
+    "Reset %@" : {
+
+    },
+    "Reset All" : {
+
+    },
+    "Restarting…" : {
+
+    },
+    "Restore" : {
+
+    },
+    "Restore a backup." : {
+
+    },
+    "Restore Previous Text" : {
+
+    },
+    "Restore the backup from %@" : {
+
+    },
+    "Restore the Newest Backup" : {
+
+    },
+    "Restore the newest backup in the list." : {
+
+    },
+    "Restore this backup?" : {
+
+    },
+    "Restore…" : {
+
+    },
+    "Restoring…" : {
+
+    },
+    "Retry" : {
+
+    },
+    "Reverse the order" : {
+
+    },
+    "Review" : {
+
+    },
+    "Right-click the list for what you can do with them." : {
+
+    },
+    "Row {number}" : {
+
+    },
+    "Row {row}, column {column}" : {
+
+    },
+    "Row actions" : {
+
+    },
+    "Rows cannot be moved while the table is sorted or filtered" : {
+
+    },
+    "Rows of data" : {
+
+    },
+    "Run one statement at a time." : {
+
+    },
+    "Running, version %@" : {
+
+    },
+    "Runs the chat." : {
+
+    },
+    "Save" : {
+
+    },
+    "Save and Continue" : {
+
+    },
+    "Save and Sign In" : {
+
+    },
+    "Saved as “%@” in “%@”." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Saved as “%1$@” in “%2$@”."
+          }
+        }
+      }
+    },
+    "Saved key" : {
+
+    },
+    "Saved the note." : {
+
+    },
+    "Saved to %@" : {
+
+    },
+    "Saved to %@. Videos over 25 MB are not in the file." : {
+
+    },
+    "Saves text as a new note." : {
+
+    },
+    "Saving…" : {
+
+    },
+    "Screen Recording" : {
+
+    },
+    "Search" : {
+
+    },
+    "Search %lld services" : {
+
+    },
+    "Search chats" : {
+
+    },
+    "Search integrations" : {
+
+    },
+    "Search pages, commands and records" : {
+
+    },
+    "Searching…" : {
+
+    },
+    "section, fold, details" : {
+
+    },
+    "See What’s New" : {
+
+    },
+    "See What’s New…" : {
+
+    },
+    "Select All" : {
+
+    },
+    "Send" : {
+
+    },
+    "Send crash reports" : {
+
+    },
+    "Send feedback" : {
+
+    },
+    "Send Feedback…" : {
+
+    },
+    "Send without them." : {
+
+    },
+    "Sending…" : {
+
+    },
+    "Sent to %@. Turning a switch off also deletes what was waiting to be sent." : {
+
+    },
+    "Series" : {
+
+    },
+    "Services" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Settings sections" : {
+
+    },
+    "Settings…" : {
+
+    },
+    "Setup" : {
+
+    },
+    "Setup copied" : {
+
+    },
+    "Share" : {
+
+    },
+    "Share usage statistics" : {
+
+    },
+    "Share…" : {
+
+    },
+    "Shortcut for %@" : {
+
+    },
+    "Shortcuts" : {
+
+    },
+    "Show" : {
+
+    },
+    "Show %@" : {
+
+    },
+    "Show all" : {
+
+    },
+    "Show All" : {
+
+    },
+    "Show All Tabs" : {
+
+    },
+    "Show as" : {
+
+    },
+    "Show Changes Waiting for You" : {
+
+    },
+    "Show chat" : {
+
+    },
+    "Show Diagnostics in Finder" : {
+
+    },
+    "Show in Finder" : {
+
+    },
+    "Show key" : {
+
+    },
+    "Show menu bar icon" : {
+
+    },
+    "Show Next Tab" : {
+
+    },
+    "Show Previous Tab" : {
+
+    },
+    "Show Progress" : {
+
+    },
+    "Show Progress…" : {
+
+    },
+    "Show Saved Key" : {
+
+    },
+    "Show Tab Bar" : {
+
+    },
+    "show the saved key for %@" : {
+
+    },
+    "Show the saved key, after Touch ID" : {
+
+    },
+    "show your API key" : {
+
+    },
+    "Show…" : {
+
+    },
+    "Shows what asked for approval" : {
+
+    },
+    "Sidebar" : {
+
+    },
+    "Sidebar width" : {
+
+    },
+    "Sign In" : {
+
+    },
+    "Sign in to %@ first." : {
+
+    },
+    "Sign-in" : {
+
+    },
+    "Sign-in expired" : {
+
+    },
+    "Sign-in to %@ is not set up yet." : {
+
+    },
+    "Signed in" : {
+
+    },
+    "Size" : {
+
+    },
+    "Skip" : {
+
+    },
+    "Small heading" : {
+
+    },
+    "Solid" : {
+
+    },
+    "Solid now, because Reduce transparency or Increase contrast is on in macOS." : {
+
+    },
+    "Sorting and filters" : {
+
+    },
+    "Sound" : {
+
+    },
+    "source, monospace" : {
+
+    },
+    "Split it into shorter notes." : {
+
+    },
+    "Standard" : {
+
+    },
+    "Start" : {
+
+    },
+    "Start a new chat or choose another agent." : {
+
+    },
+    "Start a new chat." : {
+
+    },
+    "Start the sign-in again." : {
+
+    },
+    "Start Trial" : {
+
+    },
+    "Start your free trial" : {
+
+    },
+    "Start: %@" : {
+
+    },
+    "Starting…" : {
+
+    },
+    "Status" : {
+
+    },
+    "status “%@”" : {
+
+    },
+    "Status options" : {
+
+    },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Step %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Still offline" : {
+
+    },
+    "Stop" : {
+
+    },
+    "Stop %@" : {
+
+    },
+    "Stop Dictation" : {
+
+    },
+    "Stop sorting" : {
+
+    },
+    "Stopped" : {
+
+    },
+    "Stopped after %lld steps without an answer." : {
+
+    },
+    "Stopped before a reply." : {
+
+    },
+    "Stopped." : {
+
+    },
+    "Stopping running jobs…" : {
+
+    },
+    "Stops when you quit the app." : {
+
+    },
+    "Stored in the Keychain on this Mac." : {
+
+    },
+    "Strikethrough" : {
+
+    },
+    "Style" : {
+
+    },
+    "Summaries are switched off." : {
+
+    },
+    "Summarize my notes" : {
+
+    },
+    "Summarize Note" : {
+
+    },
+    "Summarize…" : {
+
+    },
+    "Summary" : {
+
+    },
+    "Switch them on in the app’s settings, under AI." : {
+
+    },
+    "Sync" : {
+
+    },
+    "Sync “%@” now" : {
+
+    },
+    "Sync %@" : {
+
+    },
+    "Sync Now" : {
+
+    },
+    "Syncing" : {
+
+    },
+    "Syncing…" : {
+
+    },
+    "Table" : {
+
+    },
+    "Table actions" : {
+
+    },
+    "Tables" : {
+
+    },
+    "Tested with samples" : {
+
+    },
+    "Tested with saved replies of this service, not with a real account." : {
+
+    },
+    "Text" : {
+
+    },
+    "Text color" : {
+
+    },
+    "Text size" : {
+
+    },
+    "text, body, plain" : {
+
+    },
+    "The address for %@ is not valid." : {
+
+    },
+    "The agent that answers" : {
+
+    },
+    "The answer got too long for Apple Intelligence." : {
+
+    },
+    "The app closed before this finished." : {
+
+    },
+    "The app could not open" : {
+
+    },
+    "The app could not wait for the sign-in reply on this Mac." : {
+
+    },
+    "The app does not know this request." : {
+
+    },
+    "The app may not use the microphone." : {
+
+    },
+    "The app’s data is damaged, or it could not be prepared for this version." : {
+
+    },
+    "The app’s public license key is not valid." : {
+
+    },
+    "The background engine did not answer." : {
+
+    },
+    "The background engine has a different version than the app." : {
+
+    },
+    "The background engine is missing." : {
+
+    },
+    "The background engine is not running." : {
+
+    },
+    "The background engine reported a problem." : {
+
+    },
+    "The background engine stopped while starting." : {
+
+    },
+    "The background engine stopped." : {
+
+    },
+    "The background engine took too long to answer." : {
+
+    },
+    "The backup could not be restored, and some data may be missing: %@" : {
+
+    },
+    "The chat in this copy works with your own Anthropic key." : {
+
+    },
+    "The column “%@” has the type %@, which can’t be shown." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The column “%1$@” has the type %2$@, which can’t be shown."
+          }
+        }
+      }
+    },
+    "The connection ended before the reply was complete." : {
+
+    },
+    "The copy did not match the app." : {
+
+    },
+    "The copy in Applications is open." : {
+
+    },
+    "The data file could not be opened." : {
+
+    },
+    "The data folder’s path is too long for the background engine." : {
+
+    },
+    "The data is busy in another program." : {
+
+    },
+    "The databases you share with it." : {
+
+    },
+    "The diagnostics are too large to send." : {
+
+    },
+    "The feedback address is not secure." : {
+
+    },
+    "The feedback was not received." : {
+
+    },
+    "The file “%@” could not be read." : {
+
+    },
+    "The file could not be added." : {
+
+    },
+    "The file’s server" : {
+
+    },
+    "The first {count} columns of numbers are drawn." : {
+
+    },
+    "The first sync makes them." : {
+
+    },
+    "The image could not be copied." : {
+
+    },
+    "The Keychain reported a problem: %@" : {
+
+    },
+    "The last 20 are kept." : {
+
+    },
+    "The license could not be read from this Mac’s Keychain." : {
+
+    },
+    "The license is checked on this Mac, so %@ keeps working offline." : {
+
+    },
+    "The link may be from another version of %@." : {
+
+    },
+    "The microphone could not start." : {
+
+    },
+    "The model %@ answers with" : {
+
+    },
+    "The newest backup could not be read. Your records and data tables are now as they were on %@." : {
+
+    },
+    "The newest backup is from %@. Restoring it brings back your records and data tables as they were then. What you added since is not in it. The files of now move to a “Set aside” folder beside the backups." : {
+
+    },
+    "The note could not be saved." : {
+
+    },
+    "The note could not be saved. Your text is still here, so you can copy it or try again." : {
+
+    },
+    "The note is not there any more." : {
+
+    },
+    "The page keeps closing." : {
+
+    },
+    "The PDF could not be made." : {
+
+    },
+    "The picture could not be made." : {
+
+    },
+    "The private key is not a valid signing key." : {
+
+    },
+    "The project could not be saved." : {
+
+    },
+    "The project is not there any more." : {
+
+    },
+    "The query could not be read." : {
+
+    },
+    "The query failed." : {
+
+    },
+    "The query holds a character that is not allowed." : {
+
+    },
+    "The release notes could not be loaded." : {
+
+    },
+    "The reply does not belong to this sign-in." : {
+
+    },
+    "The reply is finished." : {
+
+    },
+    "The reply was too long and was cut off." : {
+
+    },
+    "The saved key was not shown." : {
+
+    },
+    "The sign-in did not finish." : {
+
+    },
+    "The sign-in to %@ has expired." : {
+
+    },
+    "The sign-in window could not open." : {
+
+    },
+    "The summary is ready." : {
+
+    },
+    "The tables this query reads can’t be determined, so it can’t run here." : {
+
+    },
+    "The text could not be exported." : {
+
+    },
+    "The trial could not be read from this Mac’s Keychain." : {
+
+    },
+    "The trial on this Mac has ended." : {
+
+    },
+    "The update did not work" : {
+
+    },
+    "The update did not work. %@" : {
+
+    },
+    "The update waits for %lld running jobs." : {
+
+    },
+    "The update waits for 1 running job." : {
+
+    },
+    "The update was not installed, because the backup failed: %@" : {
+
+    },
+    "Theme" : {
+
+    },
+    "There are no release notes for this version." : {
+
+    },
+    "There is no backup that can be restored." : {
+
+    },
+    "There is no backup to restore. The files are in %@." : {
+
+    },
+    "There is no query to run." : {
+
+    },
+    "There is no saved key for %@. Reconnect to save one." : {
+
+    },
+    "There is no table called “%@”." : {
+
+    },
+    "There is no text in “%@”." : {
+
+    },
+    "There is no text to summarize." : {
+
+    },
+    "There is nothing to export." : {
+
+    },
+    "These arguments are not valid JSON." : {
+
+    },
+    "These rows have no fields." : {
+
+    },
+    "Thinking…" : {
+
+    },
+    "This app has no address for feedback." : {
+
+    },
+    "This app has no chat agent." : {
+
+    },
+    "This app has no integration called “%@”." : {
+
+    },
+    "This backup is damaged. Nothing was changed." : {
+
+    },
+    "This backup is no longer there." : {
+
+    },
+    "This build has no update address, so it can’t check for updates." : {
+
+    },
+    "This build has no update key, so it can’t check for updates safely." : {
+
+    },
+    "This chat is too long for Apple Intelligence." : {
+
+    },
+    "This chat is too long." : {
+
+    },
+    "This connection was removed." : {
+
+    },
+    "This copy does not update itself." : {
+
+    },
+    "This copy of %@ has no address for feedback. You can make a diagnostics file and send it yourself." : {
+
+    },
+    "This data was saved by a newer version of the app." : {
+
+    },
+    "This file cannot be played in a note." : {
+
+    },
+    "This file could not be found. Drag it here from Finder." : {
+
+    },
+    "This file is not a photo that can be shown." : {
+
+    },
+    "This is not a web or mail address." : {
+
+    },
+    "This is not the address of a photo." : {
+
+    },
+    "This is not the address of a video on YouTube, Vimeo or Loom." : {
+
+    },
+    "This license expired on %@." : {
+
+    },
+    "This license key is not valid." : {
+
+    },
+    "This link opens a web page, not a CSV or JSON file." : {
+
+    },
+    "This Mac does not support Apple Intelligence." : {
+
+    },
+    "This Mac does not support dictation in apps." : {
+
+    },
+    "This Mac’s date is earlier than the license. Correct the date in System Settings." : {
+
+    },
+    "This message is too long for Apple Intelligence." : {
+
+    },
+    "This needs more memory than the app allows." : {
+
+    },
+    "This page could not open" : {
+
+    },
+    "This page is missing from the app." : {
+
+    },
+    "This page is not available." : {
+
+    },
+    "This page is not here" : {
+
+    },
+    "This photo could not be found." : {
+
+    },
+    "This photo is on the web and is not loaded here." : {
+
+    },
+    "This photo is too large. A photo can have up to 50 MB." : {
+
+    },
+    "This PIVOT can’t be exported as it is. Add a fixed list of values, such as IN ('a', 'b')." : {
+
+    },
+    "This query can’t read from “%@” here." : {
+
+    },
+    "This removes every record, connection, backup and saved key from this Mac. It cannot be undone. Export your data first if you may need it." : {
+
+    },
+    "This request can no longer be answered" : {
+
+    },
+    "This request can no longer be answered. It expired or was already decided." : {
+
+    },
+    "This request has expired." : {
+
+    },
+    "This request no longer exists." : {
+
+    },
+    "This request was already decided." : {
+
+    },
+    "This service also needs the client secret." : {
+
+    },
+    "This sign-in is not allowed to read that from %@." : {
+
+    },
+    "This sign-in may not read that from %@." : {
+
+    },
+    "This sound could not be found or played." : {
+
+    },
+    "This sound is on the web and is not loaded here." : {
+
+    },
+    "This text is too long to summarize." : {
+
+    },
+    "This text is too long. A cell can have up to {cell} letters, and a heading up to {heading}." : {
+
+    },
+    "This version of %@ cannot connect to this service." : {
+
+    },
+    "This video cannot be played here." : {
+
+    },
+    "This video could not be found or played." : {
+
+    },
+    "This video is on the web and is not loaded here." : {
+
+    },
+    "This was done: %@. Then the answer stopped. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "This was done: %1$@. Then the answer stopped. %2$@"
+          }
+        }
+      }
+    },
+    "Tip" : {
+
+    },
+    "Title" : {
+
+    },
+    "title “%@”" : {
+
+    },
+    "title, section, header" : {
+
+    },
+    "Titles and summaries" : {
+
+    },
+    "to-do, tasks, checkbox" : {
+
+    },
+    "Today" : {
+
+    },
+    "Toggle" : {
+
+    },
+    "Toggle Chat" : {
+
+    },
+    "Toggle Sidebar" : {
+
+    },
+    "Total" : {
+
+    },
+    "Try Again" : {
+
+    },
+    "Try again after %@." : {
+
+    },
+    "Try again in a moment." : {
+
+    },
+    "Try again later." : {
+
+    },
+    "Try again or choose another agent." : {
+
+    },
+    "Try again while the page is open." : {
+
+    },
+    "Try again, or send feedback with diagnostics." : {
+
+    },
+    "Try asking in another way." : {
+
+    },
+    "Turn it on in System Settings." : {
+
+    },
+    "Turn the app on in System Settings, under Login Items." : {
+
+    },
+    "Type “%@” to confirm" : {
+
+    },
+    "Unchecked" : {
+
+    },
+    "Unchecked first" : {
+
+    },
+    "Underline" : {
+
+    },
+    "Undo" : {
+
+    },
+    "Unlock your Mac and try again, or enter the key again." : {
+
+    },
+    "Untitled database" : {
+
+    },
+    "Untitled project" : {
+
+    },
+    "Up to {count} options" : {
+
+    },
+    "Updates" : {
+
+    },
+    "Updates are off" : {
+
+    },
+    "Updates are off in this test copy." : {
+
+    },
+    "Updates until %@" : {
+
+    },
+    "Usage statistics and crash reports are on." : {
+
+    },
+    "Use a key together with ⌘, ⌥ or ⌃." : {
+
+    },
+    "Use as plain text" : {
+
+    },
+    "Use It Here" : {
+
+    },
+    "Use letters, digits and underscores." : {
+
+    },
+    "Use Selection for Find" : {
+
+    },
+    "Use that one, or quit it first." : {
+
+    },
+    "Use the file’s direct download link." : {
+
+    },
+    "Used by buttons, switches and charts." : {
+
+    },
+    "Value" : {
+
+    },
+    "Version %@ is available, but your license covers updates until %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Version %1$@ is available, but your license covers updates until %2$@."
+          }
+        }
+      }
+    },
+    "Version %@ is available." : {
+
+    },
+    "Video" : {
+
+    },
+    "Video on {site}" : {
+
+    },
+    "Video or sound" : {
+
+    },
+    "View" : {
+
+    },
+    "Wait a minute, then try again." : {
+
+    },
+    "Waiting for you" : {
+
+    },
+    "Waiting on you" : {
+
+    },
+    "Waiting projects" : {
+
+    },
+    "Warning" : {
+
+    },
+    "Welcome to %@" : {
+
+    },
+    "What AI tools may do with this connection. Changes still need your approval." : {
+
+    },
+    "What happened?" : {
+
+    },
+    "What should I work on next?" : {
+
+    },
+    "What tables do I have, and what is in them?" : {
+
+    },
+    "What to read. Fewer tables make a faster sync." : {
+
+    },
+    "What you need" : {
+
+    },
+    "What’s new in %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "What’s new in %1$@ %2$@"
+          }
+        }
+      }
+    },
+    "When a job finishes or needs approval." : {
+
+    },
+    "When other AI tools can reach %@. The chat in this app always keeps its tools." : {
+
+    },
+    "When you dictate in the chat. The sound stays on this Mac." : {
+
+    },
+    "Where to find it" : {
+
+    },
+    "Where to find your key and access" : {
+
+    },
+    "While the app is open" : {
+
+    },
+    "Widen Sidebar" : {
+
+    },
+    "Window" : {
+
+    },
+    "Window transparency" : {
+
+    },
+    "With commas between" : {
+
+    },
+    "Withdrawn" : {
+
+    },
+    "Words" : {
+
+    },
+    "Work tools and shops" : {
+
+    },
+    "Working…" : {
+
+    },
+    "Works even when the app is closed." : {
+
+    },
+    "Works from any app." : {
+
+    },
+    "Write a message first." : {
+
+    },
+    "Write it as one SELECT. PIVOT needs a fixed list of values, such as IN ('a', 'b')." : {
+
+    },
+    "Write it down" : {
+
+    },
+    "Write numbers in the table to see a chart." : {
+
+    },
+    "Write one, or drop a Markdown or text file here." : {
+
+    },
+    "Write something, or type / to add a block." : {
+
+    },
+    "Written by %@. Check it before you rely on it." : {
+
+    },
+    "Yellow" : {
+
+    },
+    "Yes" : {
+
+    },
+    "You are up to date" : {
+
+    },
+    "You are up to date. Last checked %@." : {
+
+    },
+    "You can close this window and go back to %@." : {
+
+    },
+    "You can go on using %@ %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You can go on using %1$@ %2$@."
+          }
+        }
+      }
+    },
+    "You can restore when the running jobs finish." : {
+
+    },
+    "You have %@." : {
+
+    },
+    "You’re offline." : {
+
+    },
+    "You’re set up." : {
+
+    },
+    "You’re set up. First steps are on Home." : {
+
+    },
+    "Your %@ license" : {
+
+    },
+    "Your Anthropic account has reached its rate limit." : {
+
+    },
+    "Your chat could not be saved. %@" : {
+
+    },
+    "Your data goes back to %@. Anything you changed after that is replaced." : {
+
+    },
+    "Your data is kept on this Mac, and there is no account to create." : {
+
+    },
+    "Your data is kept on this Mac, and there is no account to create. Setup that can wait is on Home." : {
+
+    },
+    "Your email, if you want a reply" : {
+
+    },
+    "Your last change was not saved. %@" : {
+
+    },
+    "Your repositories and recent issues." : {
+
+    },
+    "Your trial ends in %lld days." : {
+
+    },
+    "Your trial ends in 1 day." : {
+
+    },
+    "Your trial has ended. Enter a license key to go on." : {
+
+    },
+    "Z to A" : {
+
+    },
+    "Zoom" : {
+
+    }
+  },
+  "version" : "1.0"
+}

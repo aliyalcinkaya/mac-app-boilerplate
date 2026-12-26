@@ -1,0 +1,89 @@
+#!/bin/bash
+# Makes a new app from this repo, in a folder of its own that depends on nothing here.
+#   scripts/new-app "My Notes" [--bundle-id com.example.mynotes] [--scheme mynotes] [--dir ../my-notes]
+# Copies the tracked files, renames the Starter app and starts a new Git repo. scripts/build-app then builds it.
+set -euo pipefail
+FROM="$PWD"
+cd "$(dirname "$0")/.."
+die() { echo "error: $*" >&2; exit 1; }
+usage() { sed -n '3s/^# *//p' "$0" >&2; exit 2; }
+NAME=""; ID=""; SCHEME=""; DIR=""
+while (($#)); do case "$1" in
+  --bundle-id|--scheme|--dir) [[ $# -ge 2 ]] || usage; case "$1" in --bundle-id) ID="$2";; --scheme) SCHEME="$2";; *) DIR="$2";; esac; shift 2;;
+  -*) usage;;
+  *) [[ -z "$NAME" ]] || usage; NAME="$1"; shift;; esac; done
+[[ -n "$NAME" ]] || usage
+export LC_ALL=C
+[[ "$NAME" =~ ^[A-Za-z][A-Za-z0-9\ -]*[A-Za-z0-9]$ ]] || die "Start the name with a letter from A to Z and use two or more characters: letters, digits, spaces and hyphens. APP_NAME in App.env can be changed afterwards."
+SLUG="$(tr '[:upper:] ' '[:lower:]-' <<<"$NAME" | tr -s -)"
+TYPE="$(perl -pe 's/(^|[ -]+)(.)/\U$2/g' <<<"$NAME")"   # "My notes" becomes MyNotes, the name of the target.
+ID="${ID:-com.example.${SLUG//-/}}"; SCHEME="${SCHEME:-${SLUG//-/}}"; DIR="${DIR:-$(dirname "$PWD")/$SLUG}"
+[[ "$DIR" == /* ]] || DIR="$FROM/$DIR"
+[[ "$ID" =~ ^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$ ]] || die "$ID is not a bundle id. It looks like com.example.mynotes."
+[[ "$SCHEME" =~ ^[a-z][a-z0-9-]*$ ]] || die "$SCHEME does not work as a link scheme here. Use small letters, digits and hyphens."
+case "$SCHEME" in http|https|file|mailto|ftp|tel|sms|about|data|javascript|blob) die "The scheme $SCHEME already belongs to the system.";; esac
+[[ "$(tr '[:upper:]' '[:lower:]' <<<"$NAME $ID $SCHEME")" != *starter* ]] || die "Leave out the word \"starter\". It is what this script replaces."
+# Two modules with one name do not build, and one named like a framework of macOS hides that framework.
+TAKEN="$(ls Sources "$(xcrun --sdk macosx --show-sdk-path)/System/Library/Frameworks" | sed 's/\.framework$//') Gallery Sparkle MCP GRDB CDuckDB Yams Logging Crypto Atomics Swift Testing "
+for module in "$TYPE" "${TYPE}Core" "${TYPE}MCP"; do
+  [[ " $(tr '\n' ' ' <<<"$TAKEN" | tr '[:upper:]' '[:lower:]')" != *" $(tr '[:upper:]' '[:lower:]' <<<"$module") "* ]] || die "$module is already the name of a module. Pick another name. APP_NAME in App.env can be changed afterwards."
+done
+[[ ! -e "$DIR" || -z "$(ls -A "$DIR")" ]] || die "$DIR already exists and is not empty."
+PARENT="$DIR"; until [[ -d "$PARENT" ]]; do PARENT="$(dirname "$PARENT")"; done
+[[ "$(cd "$PARENT" && pwd -P)/" != "$(pwd -P)/"* ]] || die "$DIR is inside this repo. Pick a folder outside it."
+git ls-files --error-unmatch scripts/new-app >/dev/null 2>&1 || die "This folder is not a Git clone, so the script cannot tell which files to copy. Get the repo with git clone instead of the ZIP."
+UNTRACKED="$(git ls-files -o --exclude-standard)"
+[[ -z "$UNTRACKED" ]] || { sed 's/^/  /' <<<"$UNTRACKED" >&2; die "Git does not track these files yet, so the new app would lack them. Commit them, or move them away, and try again."; }
+
+mkdir -p "$DIR"; DIR="$(cd "$DIR" && pwd)"; SOURCE="$PWD"
+trap '[[ $? == 0 ]] || rm -rf "$DIR"' EXIT   # Half an app would only block the next try. The folder was empty or not there.
+git ls-files -z | while IFS= read -r -d '' file; do
+  [[ -e "$file" || -L "$file" ]] || continue
+  mkdir -p "$DIR/$(dirname "$file")"; cp -Pp "$file" "$DIR/$file"
+done
+cd "$DIR"; rm scripts/new-app
+# The landing page, its video and the issue forms are about the boilerplate, not about the new app.
+rm -rf docs/index.html docs/.nojekyll docs/fonts docs/images/tour.mp4 docs/images/tour-poster.jpg docs/images/tour-youtube.jpg .github/ISSUE_TEMPLATE
+rm -rf Apps/Definitions/Jotter.env Resources/Jotter.icon; rmdir Apps/Definitions 2>/dev/null || true   # The example of a second app.
+# shellcheck disable=SC2016
+perl -0pi -e 's/ `Apps\/Definitions\/Jotter\.env` is an example\. It has notes and the chat\.//; s/^```\nSHELL_APP=Jotter scripts\/build-app\nopen build\/Jotter\.app\n```\n\n//m; s/\bJotter\b/<Name>/g; s/\bjotter-v/<link scheme>-v/g' docs/several-apps.md
+mv Apps/Starter "Apps/$TYPE"; mv Apps/StarterCore "Apps/${TYPE}Core"; mv Apps/StarterMCP "Apps/${TYPE}MCP"
+TESTS=(); for tests in Tests/Starter*; do TESTS+=("Tests/$TYPE${tests#Tests/Starter}"); mv "$tests" "${TESTS[${#TESTS[@]}-1]}"; done
+find Apps "${TESTS[@]}" -depth -name '*Starter*' | while IFS= read -r file; do mv "$file" "$(dirname "$file")/$(basename "$file" | sed "s/Starter/$TYPE/g")"; done
+
+# Names in code and paths become the target name; the quoted word "Starter" and prose become the app's name.
+# The shell's own modules and their tests stay as they are, so later versions of the shell can be merged. "Starter" is only sample text there.
+# shellcheck disable=SC2016
+rename() { NAME="$NAME" TYPE="$TYPE" SLUG="$SLUG" ID="$ID" SCHEME="$SCHEME" PROSE="$1" xargs -0 perl -pi -e '
+  s/dev\.macappshell\.starter/$ENV{ID}/g; s/\bstarter(?=(?:-preview|-gallery)?:)/$ENV{SCHEME}/g; s/mac-app-boilerplate(?=")/$ENV{SLUG}/g if $ARGV eq "Package.swift";
+  s/Starter(?=[A-Z_])/$ENV{TYPE}/g; s/(?<=Apps\/)Starter/$ENV{TYPE}/g;
+  s/(--product )Starter\b/$1$ENV{TYPE}/g;
+  if ($ENV{PROSE} eq "text") { s/\bStarter\b/$ENV{NAME}/g } elsif ($ENV{PROSE} eq "code") { s/"Starter"/"$ENV{NAME}"/g; s/"starter"/"$ENV{SCHEME}"/g }
+  s/Starter/$ENV{TYPE}/g; s/\bstarter\b/$ENV{SLUG}/g;'; }
+find Apps "${TESTS[@]}" -type f -print0 | rename code
+printf 'Package.swift\0' | rename names
+find . \( -path ./.git -o -path ./Sources -o -path ./Tests -o -path ./Apps \) -prune -o -type f \( -name '*.md' -o -path './scripts/*' -o -name '*.xcstrings' -o -name '*.yml' -o -name NOTICE \) -print0 | rename text
+perl -pi -e 's/^(APP_NAME)=.*/$1="'"$NAME"'"/; s/^(BUNDLE_ID)=.*/$1="'"$ID"'"/; s/^(URL_SCHEME)=.*/$1="'"$SCHEME"'"/; s/^(APP_PRODUCT)=.*/$1="'"$TYPE"'"/;
+  s/^(HELPER_PRODUCT)=.*/$1="'"$SLUG"'-mcp"/; s/^(VERSION)=.*/$1="0.1.0"/; s/^(BUILD)=.*/$1="1"/; s/scripts\/new-app writes a new one\./scripts\/build-app reads it./;
+  s/^((?:COPYRIGHT|HELP_URL|FEEDBACK_URL|TELEMETRY_URL|UPDATE_FEED_URL|UPDATE_PUBLIC_KEY|LICENCE_PUBLIC_KEY|OAUTH_CLIENTS|ENGINE_BINARY|TEAM_ID|NOTARY_PROFILE|PUBLISH_FOLDER))=.*/$1=""/; s/^PUBLISH_COMMAND=.*/PUBLISH_COMMAND='"'"''"'"'/' App.env
+# The README's part on making an app goes too: the paragraph before the commands, the commands, and what follows about this script.
+[[ ! -f README.md ]] || NAME="$NAME" perl -0pi -e 's/^# .*/# $ENV{NAME}/m; s/^[^\n`]+\n\n```\w*\n[^`]*new-app[^`]*```\n\n//mg; s/^[^\n]*new-app[^\n]*\n\n?//mg; s/^\[!\[Play the tour[^\n]*\n\n//m; s/^\*\*\[Watch the tour[^\n]*\n\n//m' README.md
+# The guides lose what they say about this script.
+perl -0pi -e 's/^Start with a copy that has your name on it\..*?(?=^## )//ms; s/^\|[^\n]*new-app[^\n]*\n//mg; s/^For an app that goes its own way[^\n]*\n\n//m' docs/make-it-yours.md docs/features.md docs/troubleshooting.md docs/several-apps.md
+perl -0pi -e 's/^(## ).*\z/## 0.1.0\n\n- First version.\n/ms' CHANGELOG.md
+# DuckDB is downloaded by scripts/setup on the first build. Reuse this copy when there is one.
+[[ ! -d "$SOURCE/Vendor/CDuckDB.xcframework" ]] || cp -Rc "$SOURCE/Vendor" Vendor 2>/dev/null || cp -R "$SOURCE/Vendor" Vendor
+
+git init -q -b main; git add -A
+git -c user.useConfigOnly=true commit -q -m "Start $NAME" 2>/dev/null || echo "Note: Git could not make the first commit. Set your Git name and email, then commit."
+cat <<TEXT
+$NAME is ready in $DIR
+  bundle id    $ID
+  links        $SCHEME://
+  app code     Apps/$TYPE, Apps/${TYPE}Core, Apps/${TYPE}MCP
+Next: cd "$DIR" && scripts/build-app
+Still those of the boilerplate: the icon in Resources/AppIcon.icon, README.md, CONTRIBUTING.md, SECURITY.md and the pictures in docs/images. Replace them with your own.
+.github/workflows/check.yml checks each pull request and each push to main on one of GitHub's Macs. In a private repo that uses paid minutes, so delete it if you do not want that.
+Keep NOTICE and docs/licences: they credit the boilerplate and the packages that your app uses.
+TEXT
+[[ "$ID" != com.example.* ]] || echo "Before you share the app, set BUNDLE_ID in App.env to an address you own. Changing it later starts a new, empty data folder."

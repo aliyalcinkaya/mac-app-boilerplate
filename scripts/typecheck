@@ -1,0 +1,26 @@
+#!/bin/bash
+# A fast compile check, data-race errors included, for one module, without SwiftPM: scripts/typecheck ShellCharts
+# Works for modules that need no outside package (all except ShellStore, ShellMCP, ShellUpdates).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+OUT="$(mktemp -d)"; trap 'rm -rf "$OUT"' EXIT
+FLAGS=(-swift-version 6 -target arm64-apple-macos26.0 -I "$OUT" -I Vendor/CDuckDB.xcframework/macos-arm64/Headers/CDuckDB)
+compile() { # module, mode
+  local extra=()
+  case "$1" in ShellSidebar|ShellChatUI|ShellCharts|ShellEditor|ShellWeb|ShellUI) extra=(-default-isolation MainActor);; esac
+  local files=(); while IFS= read -r f; do files+=("$f"); done < <(find "Sources/$1" -name '*.swift')
+  if [[ -d "Sources/$1/Resources" ]]; then   # SwiftPM writes this for a module with resources.
+    echo 'import Foundation; extension Bundle { nonisolated static var module: Bundle { .main } }' >"$OUT/$1-Bundle.swift"; files+=("$OUT/$1-Bundle.swift")
+  fi
+  if [[ "$2" == module ]]; then swiftc "${FLAGS[@]}" ${extra[@]+"${extra[@]}"} -emit-module -module-name "$1" -o "$OUT/$1.swiftmodule" "${files[@]}"
+  else swiftc "${FLAGS[@]}" ${extra[@]+"${extra[@]}"} -D DEBUG -wmo -emit-sil -o /dev/null -module-name "$1" "${files[@]}"; fi
+}
+[[ "$1" == ShellCore ]] && { compile ShellCore check; echo "ok"; exit; }
+compile ShellCore module
+NEEDS=()
+case "$1" in
+  ShellEditor) NEEDS=(ShellWeb);;
+  ShellUI) NEEDS=(ShellSidebar ShellChatUI ShellCharts ShellWeb ShellEditor);;
+esac
+for m in ${NEEDS[@]+"${NEEDS[@]}"}; do compile "$m" module; done
+compile "$1" check; echo "ok"

@@ -1,0 +1,132 @@
+#!/bin/bash
+# Builds build/<App>.app with its MCP helper, frameworks, icon, strings and signature.
+#   scripts/build-app                 debug build
+#   scripts/build-app release         optimized build (scripts/release calls this)
+#   scripts/build-app preview         debug build under its own name, bundle id and data, with sample records
+#   scripts/build-app gallery         the component gallery
+# SHELL_APP=Jotter builds the app that Apps/Definitions/Jotter.env defines instead of the one in App.env.
+# SIGN_IDENTITY picks the certificate; without it, an "Apple Development" one is used, or an ad-hoc signature.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source scripts/app-env
+scripts/check-apps >/dev/null || exit 1
+KIND="${1:-debug}"; CONFIG=debug; PRODUCT="$APP_PRODUCT"; HELPER="$HELPER_PRODUCT"
+case "$KIND" in debug|preview|gallery) ;; release) CONFIG=release;; *) echo "usage: scripts/build-app [debug|release|preview|gallery]" >&2; exit 2;; esac
+# Other AI apps start the helper themselves, so it can never reach the data inside a sandboxed app's container.
+[[ "$SANDBOX" == yes ]] && HELPER=""
+if [[ "$KIND" == preview ]]; then
+  APP_NAME="$APP_NAME Preview"; BUNDLE_ID="$BUNDLE_ID.preview"; URL_SCHEME="$URL_SCHEME-preview"; UPDATE_FEED_URL=""; TELEMETRY_URL=""; FEEDBACK_URL=""
+fi
+if [[ "$KIND" == gallery ]]; then
+  PRODUCT=Gallery; HELPER=""; ENGINE_BINARY=""; APP_NAME="Shell Gallery"; BUNDLE_ID="$BUNDLE_ID.gallery"; URL_SCHEME="$URL_SCHEME-gallery"; UPDATE_FEED_URL=""
+fi
+APP="${APP_PATH:-build/$APP_NAME.app}"
+LOG=.build/build-app.log; mkdir -p .build build
+for product in $PRODUCT $HELPER; do
+  scripts/swiftw build -c $CONFIG --product "$product" >"$LOG" 2>&1 || { { grep -E 'error:' "$LOG" | sort -u | head -40 >&2; } || true; echo "error: $product did not build. Full log: $LOG" >&2; exit 1; }
+done
+BIN="$(swift build -c $CONFIG --show-bin-path)"
+
+STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
+C="$STAGE/$APP_NAME.app/Contents"; mkdir -p "$C/MacOS" "$C/Frameworks" "$C/Resources"
+cp "$BIN/$PRODUCT" "$C/MacOS/$APP_NAME"
+[[ -n "$HELPER" ]] && cp "$BIN/$HELPER" "$C/MacOS/$HELPER"
+ENGINE="${ENGINE_BINARY:+$(basename "$ENGINE_BINARY")}"
+[[ -n "$ENGINE" ]] && cp "$ENGINE_BINARY" "$C/MacOS/$ENGINE"
+cp Vendor/CDuckDB.xcframework/macos-arm64/libduckdb.dylib "$C/Frameworks/"
+SPARKLE="$(find .build/artifacts -type d -name Sparkle.framework -path '*macos*' | head -1)"
+[[ -n "$SPARKLE" ]] && ditto "$SPARKLE" "$C/Frameworks/Sparkle.framework"
+for binary in "$C/MacOS/$APP_NAME" ${HELPER:+"$C/MacOS/$HELPER"}; do   # An engine stays as its maker built it.
+  # Libraries load from the app only, not from this Mac's build folder.
+  otool -l "$binary" | sed -n 's/^ *path \(\/.*\) (offset.*/\1/p' | sort -u | while IFS= read -r path; do install_name_tool -delete_rpath "$path" "$binary" 2>/dev/null; done
+  install_name_tool -add_rpath @executable_path/../Frameworks "$binary" 2>/dev/null
+  [[ "$CONFIG" == debug ]] || strip -S "$binary" 2>/dev/null   # scripts/release keeps the symbols.
+done
+for bundle in "$BIN"/*.bundle; do [[ -e "$bundle" ]] && ditto "$bundle" "$C/Resources/$(basename "$bundle")"; done
+
+# Icon (Icon Composer format), strings, privacy manifest.
+ICON_NAME="$(basename "$ICON" .icon)"
+xcrun actool "$ICON" --compile "$C/Resources" --app-icon "$ICON_NAME" --platform macosx --minimum-deployment-target 26.0 \
+  --output-partial-info-plist "$STAGE/icon.plist" --errors --warnings >"$STAGE/actool.log" 2>&1 || { cat "$STAGE/actool.log" >&2; exit 1; }
+for file in Resources/MenuBarIcon.pdf Resources/MenuBarIcon.png Resources/MenuBarIcon@2x.png; do [[ -f "$file" ]] && cp "$file" "$C/Resources/"; done
+[[ -f Resources/Localizable.xcstrings ]] && xcrun xcstringstool compile Resources/Localizable.xcstrings --output-directory "$C/Resources"
+# The compiler leaves out English when nothing is reworded. Without this folder an English Mac would get one of the translations.
+mkdir -p "$C/Resources/en.lproj"; [[ -f "$C/Resources/en.lproj/Localizable.strings" ]] || echo '{}' >"$C/Resources/en.lproj/Localizable.strings"
+cp Resources/PrivacyInfo.xcprivacy CHANGELOG.md "$C/Resources/"   # The app shows its changes after an update.
+ditto docs/licences "$C/Resources/licences"; for file in LICENSE NOTICE; do cp $file "$C/Resources/licences/$file.txt"; done   # Help > Acknowledgments opens this folder.
+for list in Sources/*/Resources/*/LICENSES.txt; do cp "$list" "$C/Resources/licences/$(basename "$(dirname "$list")")-page.txt"; done
+
+P="$C/Info.plist"
+plutil -create xml1 "$P"
+put() { plutil -insert "$1" -string "$2" "$P"; }
+put CFBundleName "$APP_NAME"; put CFBundleDisplayName "$APP_NAME"; put CFBundleExecutable "$APP_NAME"
+put CFBundleIdentifier "$BUNDLE_ID"; put CFBundlePackageType APPL; put CFBundleInfoDictionaryVersion 6.0
+put CFBundleShortVersionString "$VERSION"; put CFBundleVersion "$BUILD"; put CFBundleDevelopmentRegion en
+put CFBundleIconFile "$ICON_NAME"; put CFBundleIconName "$ICON_NAME"; put LSMinimumSystemVersion 26.0
+put LSApplicationCategoryType "$CATEGORY"; put NSHumanReadableCopyright "$COPYRIGHT"; put NSPrincipalClass NSApplication
+plutil -insert NSHighResolutionCapable -bool true "$P"
+plutil -insert CFBundleURLTypes -json "[{\"CFBundleURLName\":\"$BUNDLE_ID\",\"CFBundleURLSchemes\":[\"$URL_SCHEME\"]}]" "$P"
+put ShellURLScheme "$URL_SCHEME"; put ShellHelpURL "$HELP_URL"; put ShellFeedbackURL "$FEEDBACK_URL"; put ShellTelemetryURL "$TELEMETRY_URL"
+put ShellLicenceKey "$LICENCE_PUBLIC_KEY"; put ShellBuildKind "$KIND"; put ShellHelper "$HELPER"
+put NSMicrophoneUsageDescription "$APP_NAME turns what you say into text on this Mac. The sound is not saved."
+put ShellEngine "$ENGINE"; put ShellPages "$PAGES"; put ShellOAuthClients "$OAUTH_CLIENTS"
+if [[ -n "$UPDATE_FEED_URL" ]]; then
+  put SUFeedURL "$UPDATE_FEED_URL"; put SUPublicEDKey "$UPDATE_PUBLIC_KEY"; plutil -insert SUEnableAutomaticChecks -bool true "$P"
+fi
+[[ "$SANDBOX" == yes ]] && plutil -insert SUEnableInstallerLauncherService -bool true "$P"
+
+# App Intents: Siri, Shortcuts and Spotlight read this folder. Xcode makes it for its own targets; SwiftPM does not. Intents go in the app target.
+# The tests build the same target once more, in a folder without this list.
+OBJ="$(dirname "$(find "$BIN/../../Intermediates.noindex" -path "*/$(basename "$BIN")/$PRODUCT-*.build/Objects-normal/arm64/$PRODUCT.SwiftFileList" 2>/dev/null | head -1)")"
+[[ -f "$OBJ/$PRODUCT.SwiftFileList" ]] || { echo "error: the build left no file list for $PRODUCT under $BIN/../../Intermediates.noindex. An Xcode older than 27 lays out its build folder in another way." >&2; exit 1; }
+if [[ "$APP_INTENTS" == yes || "$KIND" == gallery ]] && [[ -n "$OBJ" ]] && grep -qs '"AppIntents\.' "$OBJ"/*.swiftconstvalues; then
+  while IFS= read -r file; do ls "$OBJ/$(basename "$file" .swift).swiftconstvalues" 2>/dev/null || true; done <"$OBJ/$PRODUCT.SwiftFileList" >"$STAGE/values"
+  ls "$OBJ"/*-primary.swiftconstvalues >>"$STAGE/values" 2>/dev/null || true   # Whole-module builds write one file.
+  { xcrun appintentsmetadataprocessor --force --output "$C/Resources" --module-name "$PRODUCT" --source-file-list "$OBJ/$PRODUCT.SwiftFileList" \
+      --swift-const-vals-list "$STAGE/values" --toolchain-dir "$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain" \
+      --sdk-root "$(xcrun --sdk macosx --show-sdk-path)" --xcode-version "$(xcodebuild -version | sed -n 's/^Build version //p')" \
+      --platform-family macOS --deployment-target 26.0 --target-triple arm64-apple-macos26.0
+    xcrun appintentsnltrainingprocessor --infoplist-path "$P" --bundle-id "$BUNDLE_ID" --product-path "$C/Resources" --temp-dir-path "$STAGE/phrases" \
+      --extracted-metadata-path "$C/Resources/Metadata.appintents" --archive-ssu-assets; } >"$STAGE/intents.log" 2>&1 || true
+  if [[ ! -s "$C/Resources/Metadata.appintents/extract.actionsdata" ]] || grep -q 'error:' "$STAGE/intents.log"; then
+    cat "$STAGE/intents.log" >&2; echo "error: the App Intents of $PRODUCT could not be prepared." >&2; exit 1
+  fi
+fi
+
+IDENTITY="${SIGN_IDENTITY:-$(security find-identity -v -p codesigning | sed -n 's/.*"\(Apple Development: .*\)"/\1/p' | head -1)}"
+[[ -n "$IDENTITY" ]] || IDENTITY=-
+STAMP=--timestamp=none; [[ "$KIND" == release && "$IDENTITY" != - ]] && STAMP=--timestamp
+sign() { codesign --force --options runtime $STAMP --sign "$IDENTITY" "$@" 2>"$STAGE/sign.log" || { cat "$STAGE/sign.log" >&2; exit 1; }; }
+ENT="$STAGE/app.entitlements"; cp Resources/App.entitlements "$ENT"
+if [[ "$SANDBOX" == yes ]]; then
+  cp Resources/App.sandbox.entitlements "$ENT"; K=com.apple.security.temporary-exception.mach-lookup.global-name   # The app talks to Sparkle's installer.
+  /usr/libexec/PlistBuddy -c "Add :$K array" -c "Add :$K:0 string $BUNDLE_ID-spks" -c "Add :$K:1 string $BUNDLE_ID-spki" "$ENT"
+fi
+# Keychain groups are only allowed with a provisioning profile that matches the bundle id and certificate; without one macOS refuses to start the app.
+PROFILE=""; case "$KIND" in release) PROFILE="$PROFILES/release.provisionprofile";; debug) PROFILE="$PROFILES/debug.provisionprofile";; esac
+if [[ -n "$TEAM_ID" && -f "$PROFILE" ]]; then
+  cp "$PROFILE" "$C/embedded.provisionprofile"
+  /usr/libexec/PlistBuddy -c "Add :com.apple.application-identifier string $TEAM_ID.$BUNDLE_ID" -c "Add :com.apple.developer.team-identifier string $TEAM_ID" \
+    -c "Add :keychain-access-groups array" -c "Add :keychain-access-groups:0 string $TEAM_ID.$BUNDLE_ID" "$ENT"
+fi
+# The helper gets no Keychain group: macOS stops a plain executable that claims one, because the app's profile does not cover it.
+HELPER_ENT="$STAGE/helper.entitlements"; cp Resources/App.entitlements "$HELPER_ENT"
+/usr/libexec/PlistBuddy -c "Delete :com.apple.security.device.audio-input" "$HELPER_ENT"   # It has no microphone button.
+# Debug builds can be debugged. Without a team in the signature macOS would refuse to load Sparkle and DuckDB, so that check is off there.
+allow() { for file in "$ENT" "$HELPER_ENT"; do /usr/libexec/PlistBuddy -c "Add :com.apple.security.$1 bool true" "$file"; done; }
+[[ "$CONFIG" == debug ]] && allow get-task-allow
+[[ "$CONFIG" == debug || "$IDENTITY" == - ]] && allow cs.disable-library-validation
+S="$C/Frameworks/Sparkle.framework"
+if [[ -d "$S" ]]; then
+  if [[ "$SANDBOX" == yes ]]; then
+    sign "$S/Versions/B/XPCServices/Installer.xpc"; sign --preserve-metadata=entitlements "$S/Versions/B/XPCServices/Downloader.xpc"
+  else rm -rf "$S/Versions/B/XPCServices" "$S/XPCServices"; fi   # Only a sandboxed app needs them.
+  sign "$S/Versions/B/Autoupdate"; sign "$S/Versions/B/Updater.app"; sign "$S"
+fi
+sign "$C/Frameworks/libduckdb.dylib"
+[[ -n "$HELPER" ]] && sign --identifier "$BUNDLE_ID.mcp" --entitlements "$HELPER_ENT" "$C/MacOS/$HELPER"
+[[ -n "$ENGINE" ]] && sign --identifier "$BUNDLE_ID.engine" "$C/MacOS/$ENGINE"
+sign --entitlements "$ENT" "$STAGE/$APP_NAME.app"
+codesign --verify --deep --strict "$STAGE/$APP_NAME.app"
+rm -rf "$APP"; ditto "$STAGE/$APP_NAME.app" "$APP"
+echo "$APP"

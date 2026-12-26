@@ -1,0 +1,61 @@
+name: Check
+# Builds and tests on one of GitHub's Macs. On a private repo this uses paid Mac minutes.
+on:
+  push:
+    branches: [main]
+    # Pictures and guides change nothing that a Mac has to build.
+    paths-ignore: ["docs/**", "**.md"]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - name: What this Mac has
+        run: |
+          sw_vers -productVersion
+          xcodebuild -version
+          swift --version
+      - uses: actions/cache@v6
+        with:
+          path: |
+            .build
+            Vendor
+          key: swift-${{ runner.os }}-${{ hashFiles('Package.resolved', 'scripts/setup') }}-${{ github.sha }}
+          restore-keys: swift-${{ runner.os }}-${{ hashFiles('Package.resolved', 'scripts/setup') }}-
+      # The version that made the built web pages. Another one can write the same code differently.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+      - name: Web pages
+        run: cd web && bun install --frozen-lockfile && bun run test && bun run types && bun run check
+      - name: App definitions
+        run: scripts/check-apps
+      - name: Set up
+        run: scripts/setup
+      - name: Build
+        run: swift build --build-tests 2>&1 | tee build.log
+      - name: Test
+        run: swift test --skip-build 2>&1 | tee test.log
+      - name: Build the app
+        run: scripts/build-app preview
+      - name: Texts
+        run: scripts/strings --check
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs
+          path: |
+            build.log
+            test.log
+            .build/build-app.log
+          if-no-files-found: ignore

@@ -1,0 +1,20 @@
+{
+ "now": "2026-10-10T12:00:00Z",
+ "form": {"api_key": "secret-0001", "start_date": "2026-10-01", "time_zone": "UTC"},
+ "account": "Example Shop",
+ "answers": [
+  {"request": "GET https://api.example.com/v1/account", "reply": {"id": "acct_1", "name": "Example Shop"}},
+  {"request": "GET https://api.example.com/v1/payments?from=1790812800&limit=100&to=1791590400", "reply": {"has_more": true, "data": [{"id": "pay_3", "amount": 4900, "currency": "eur", "created": 1791504000, "paid": true, "status": "succeeded", "billing": {"name": "Ann", "email": null}}, {"id": "pay_2", "amount": 1200, "currency": "eur", "created": 1791331200, "paid": false, "status": "failed"}]}},
+  {"request": "GET https://api.example.com/v1/payments?from=1790812800&limit=100&to=1791590400&after=pay_2", "reply": {"has_more": false, "data": [{"id": "pay_1", "amount": 700, "currency": "eur", "created": 1790812800, "paid": true, "status": "succeeded"}]}},
+  {"request": "GET https://api.example.com/v1/payments?from=1791590400&limit=100&to=1791676800", "reply": {"has_more": false, "data": []}},
+  {"request": "GET https://api.example.com/v1/customers?per_page=100&updated_since=2026-10-01&page=1", "reply": {"data": [{"id": "cus_1", "name": "Ann", "country": "NO", "updated_at": "2026-10-02T08:00:00Z"}, {"id": "cus_2", "name": "Bo", "country": null, "updated_at": "2026-10-03T08:00:00Z"}]}},
+  {"request": "GET https://api.example.com/v1/customers?per_page=100&updated_since=2026-10-01&page=2", "reply": {"data": []}},
+  {"request": "GET https://api.example.com/v1/refunds", "reply": {"next": "p2", "data": [{"id": "ref_1", "payment": "pay_1", "amount": 200}]}},
+  {"request": "GET https://api.example.com/v1/refunds?cursor=p2", "reply": {"next": null, "data": []}}
+ ],
+ "tables": {
+  "payments": {"rows": 3, "first": [{"amount": 4900, "amount_refunded": null, "billing": "{\"email\":null,\"name\":\"Ann\"}", "created": "2026-10-09T00:00:00Z", "currency": "eur", "customer": null, "day": "2026-10-09", "description": null, "disputed": null, "id": "pay_3", "invoice": null, "metadata": null, "method": null, "outcome": null, "paid": true, "receipt_url": null, "refunded": null, "status": "succeeded"}]},
+  "payments_customers": {"rows": 2, "first": [{"country": "NO", "id": "cus_1", "name": "Ann", "updated_at": "2026-10-02T08:00:00Z"}, {"country": null, "id": "cus_2", "name": "Bo", "updated_at": "2026-10-03T08:00:00Z"}]},
+  "payments_refunds": {"rows": 1, "first": [{"amount": 200, "id": "ref_1", "payment": "pay_1"}]}
+ }
+}

@@ -1,0 +1,63 @@
+#!/bin/bash
+# Makes the app's icon from your logo.
+#   scripts/icon logo.svg [--background "#2F6BFF"] [--size 60] [--to Resources/AppIcon.icon]
+# The logo is an SVG or a PNG with a clear background. --size is how much of the icon it fills, in percent.
+# Writes an Icon Composer file, which you can open and refine, and a picture of the result to build/icon.png.
+set -euo pipefail
+FROM="$PWD"
+cd "$(dirname "$0")/.."
+die() { echo "error: $*" >&2; exit 1; }
+usage() { sed -n '3s/^# *//p' "$0" >&2; exit 2; }
+LOGO=""; COLOR="#2F6BFF"; SIZE=60; TO="Resources/AppIcon.icon"
+while (($#)); do case "$1" in
+  --background|--size|--to) [[ $# -ge 2 ]] || usage; case "$1" in --background) COLOR="$2";; --size) SIZE="$2";; *) TO="$2";; esac; shift 2;;
+  -*) usage;;
+  *) [[ -z "$LOGO" ]] || usage; LOGO="$1"; shift;; esac; done
+[[ -n "$LOGO" ]] || usage
+[[ "$LOGO" == /* ]] || LOGO="$FROM/$LOGO"
+[[ -f "$LOGO" ]] || die "$LOGO is not there."
+[[ "$COLOR" =~ ^#[0-9A-Fa-f]{6}$ ]] || die "$COLOR is not a color. It looks like #2F6BFF."
+[[ "$SIZE" =~ ^([1-9][0-9]|100)$ ]] || die "--size is a number from 10 to 100."
+[[ "$TO" == *.icon ]] || die "--to ends with .icon."
+KIND="$(tr '[:upper:]' '[:lower:]' <<<"${LOGO##*.}")"; [[ "$KIND" == svg || "$KIND" == png ]] || die "Use an SVG or a PNG."
+
+STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
+NEW="$STAGE/$(basename "$TO")"; mkdir -p "$NEW/Assets" build
+cp "$LOGO" "$NEW/Assets/logo.$KIND"
+python3 - "$NEW" "logo.$KIND" "$COLOR" "$SIZE" <<'PY' || exit 1
+import json, re, struct, sys
+folder, name, color, size = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]) / 100
+data = open(f"{folder}/Assets/{name}", "rb").read()
+if name.endswith("png"):
+    if data[:8] != b"\x89PNG\r\n\x1a\n": sys.exit("error: this file is not a PNG.")
+    width, height = struct.unpack(">II", data[16:24])
+    if max(width, height) < 512: print(f"Note: the picture is {width} by {height}. From 1024 on it stays sharp.")
+else:
+    tag = re.search(r"<svg\b[^>]*>", data.decode("utf-8", "replace"), re.S)
+    if not tag: sys.exit("error: this file is not an SVG.")
+    def of(key):
+        found = re.search(rf'\b{key}\s*=\s*["\']\s*([0-9.]+)(?:px)?\s*["\']', tag[0]); return float(found[1]) if found else None
+    width, height = of("width"), of("height")
+    if not (width and height):
+        box = re.search(r'\bviewBox\s*=\s*["\']([^"\']+)["\']', tag[0])
+        if not box: sys.exit("error: the SVG has neither a size nor a viewBox.")
+        width, height = map(float, re.split(r"[\s,]+", box[1].strip())[2:4])
+        # Without a size of its own the picture would be drawn at a size that differs between programs.
+        text = data.decode("utf-8"); at = tag.start() + 4
+        tagged = re.sub(r'\s(width|height)\s*=\s*["\'][^"\']*["\']', "", tag[0])
+        text = text.replace(tag[0], tagged[:4] + f' width="{width:g}" height="{height:g}"' + tagged[4:], 1)
+        open(f"{folder}/Assets/{name}", "w").write(text)
+red, green, blue = (int(color[i:i + 2], 16) / 255 for i in (1, 3, 5))
+def shade(by): return "srgb:" + ",".join(f"{min(1, part * by):.5f}" for part in (red, green, blue)) + ",1.00000"
+json.dump({
+    "fill": {"linear-gradient": [shade(1.12), shade(0.88)]},
+    "groups": [{"layers": [{"image-name": name, "name": "logo", "position": {"scale": round(1024 * size / max(width, height), 4), "translation-in-points": [0, 0]}}],
+                "shadow": {"kind": "neutral", "opacity": 0.5}, "translucency": {"enabled": False, "value": 0.5}}],
+    "supported-platforms": {"squares": ["macOS"]},
+}, open(f"{folder}/icon.json", "w"), indent=2)
+PY
+xcrun actool "$NEW" --compile "$STAGE" --app-icon "$(basename "$TO" .icon)" --platform macosx --minimum-deployment-target 26.0 \
+  --output-partial-info-plist "$STAGE/icon.plist" --errors --warnings >"$STAGE/log" 2>&1 || { cat "$STAGE/log" >&2; die "Apple's icon tool refused this logo. The old icon is unchanged."; }
+sips -s format png "$STAGE/$(basename "$TO" .icon).icns" --out build/icon.png >/dev/null
+mkdir -p "$(dirname "$TO")"; rm -rf "$TO"; ditto "$NEW" "$TO"
+echo "$TO is new. See build/icon.png, then run scripts/build-app."

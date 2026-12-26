@@ -1,0 +1,14 @@
+{
+  "fill" : { "linear-gradient" : [ "display-p3:0.99000,0.72000,0.28000,1.00000", "display-p3:0.93000,0.46000,0.14000,1.00000" ] },
+  "groups" : [
+    {
+      "layers" : [
+        { "image-name" : "lines.svg", "name" : "lines" },
+        { "image-name" : "page.svg", "name" : "page" }
+      ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "translucency" : { "enabled" : false, "value" : 0.4 }
+    }
+  ],
+  "supported-platforms" : { "squares" : [ "macOS" ] }
+}
