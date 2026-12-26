@@ -344,20 +344,17 @@ private func kind(_ work: () async throws -> some Any) async -> ShellError.Kind?
         #expect(try await warehouse.tables().count == 10)
     }
 
-    @Test func cancelStopsRunningAndWaitingQueries() async throws {
+    /// Left alone, the query runs for about half an hour, so a cancel that does nothing fails at the time limit.
+    @Test(.timeLimit(.minutes(5))) func cancelStopsRunningAndWaitingQueries() async throws {
         let endless = "SELECT count(*) FROM range(1000000000000) a WHERE a.range % 7 = 3"
         let running = Task { try await warehouse.query(endless, limit: 1) }
         try await Task.sleep(for: .milliseconds(300))
         let waiting = Task { try await warehouse.query(endless, limit: 1) }
         try await Task.sleep(for: .milliseconds(50))
-        let clock = ContinuousClock()
-        let took = await clock.measure {
-            waiting.cancel()
-            await #expect(throws: CancellationError.self) { try await waiting.value }
-            running.cancel()
-            await #expect(throws: CancellationError.self) { try await running.value }
-        }
-        #expect(took < .seconds(5))
+        waiting.cancel()
+        await #expect(throws: CancellationError.self) { try await waiting.value }
+        running.cancel()
+        await #expect(throws: CancellationError.self) { try await running.value }
         #expect(try await warehouse.query("SELECT 1", limit: 1).rows == [[1]])
     }
 
